@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F7F3EC">
+<title>译林六上 · 英语练习台</title>
+<style>:root{
+  --paper:#F7F3EC; --card:#FFFFFF; --ink:#1A1713; --ink2:#544E45; --ink3:#8B8375;
+  --line:#E7DFD2; --line2:#D8CFBF;
+  --accent:#0C6A57; --accent-ink:#0A5B4A; --accent-soft:#E7F1EE;
+  --gold:#A06E22; --gold-soft:#F8EEDB;
+  --ok:#177A4F; --ok-soft:#E7F3EC;
+  --bad:#AE3524; --bad-soft:#FAEAE6;
+  --r:16px; --r-sm:10px;
+  --shadow:0 1px 0 rgba(26,23,19,.03), 0 10px 24px -20px rgba(26,23,19,.45);
+  --en:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --zh:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--zh);
+  font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit;font-size:inherit;color:inherit}
+.app{max-width:760px;margin:0 auto;padding:0 16px 96px;min-height:100vh}
+
+/* ---------- 顶部 ---------- */
+header.top{
+  position:sticky;top:0;z-index:20;background:var(--paper);
+  padding:14px 0 10px;border-bottom:1px solid var(--line);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+}
+.brand{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kicker{font-size:11px;letter-spacing:.14em;color:var(--ink3);text-transform:uppercase}
+.brand h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.01em}
+.brand h1 small{font-weight:500;color:var(--ink3);font-size:12px;margin-left:6px;letter-spacing:0}
+.top-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.chip{
+  font-size:11.5px;padding:4px 9px;border:1px solid var(--line2);border-radius:999px;
+  color:var(--ink2);background:var(--card);white-space:nowrap
+}
+.chip.accent{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- 通用 ---------- */
+h2.sec{font-size:13px;letter-spacing:.08em;color:var(--ink3);font-weight:600;margin:26px 0 10px;text-transform:uppercase}
+p{margin:.5em 0}
+.muted{color:var(--ink3)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+hr.rule{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.panel + .panel{margin-top:12px}
+.panel h3{margin:0 0 8px;font-size:15px}
+.panel h3 .num{font-family:var(--en);color:var(--accent);margin-right:6px}
+
+.rowlist{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{
+  display:flex;align-items:center;gap:14px;padding:13px 14px;width:100%;
+  background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer;
+}
+.row:last-child{border-bottom:0}
+.row:hover{background:#FBF8F2}
+.row:active{background:#F5F0E7}
+.row .idx{
+  font-family:var(--en);font-size:17px;font-weight:600;color:var(--accent);
+  width:38px;flex-shrink:0;letter-spacing:.02em
+}
+.row .mid{flex:1;min-width:0}
+.row .t{font-weight:600;font-size:15.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:12.5px;color:var(--ink3);display:block;margin-top:1px}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important}
+.row .arrow{color:var(--ink3);font-size:18px;flex-shrink:0}
+.meter{height:3px;background:var(--line);border-radius:2px;margin-top:7px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:2px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--accent);
+  background:var(--accent);color:#fff;font-weight:600;cursor:pointer;letter-spacing:.01em
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--card);color:var(--accent);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.plain{background:none;border:0;color:var(--ink2);text-decoration:underline;padding:0 4px;min-height:32px}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;cursor:default}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- 今日 ---------- */
+.today{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:14px
+}
+.today div{background:var(--card);padding:13px 14px}
+.today .k{font-size:11.5px;color:var(--ink3);letter-spacing:.04em}
+.today .v{font-family:var(--en);font-size:24px;font-weight:600;line-height:1.25;margin-top:2px}
+.today .v span{font-family:var(--zh);font-size:12px;font-weight:400;color:var(--ink3);margin-left:3px}
+
+.hero-note{
+  margin-top:14px;padding:14px 16px;border:1px dashed var(--line2);border-radius:var(--r);
+  background:#FCFAF5;font-size:13.5px;color:var(--ink2)
+}
+.hero-note b{color:var(--ink)}
+
+/* ---------- 单元头 ---------- */
+.unithead{display:flex;gap:14px;align-items:flex-start;margin:16px 0 6px}
+.unithead .no{font-family:var(--en);font-size:34px;line-height:1;color:var(--accent);font-weight:600}
+.unithead h2{margin:0;font-size:21px;line-height:1.25}
+.unithead .cn{color:var(--ink3);font-size:13px;margin-top:2px}
+.unithead .cn b{color:var(--ink2);font-weight:500}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:14px -16px 0;padding:0 16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  border:0;background:none;padding:10px 12px;font-size:14px;color:var(--ink3);
+  border-bottom:2px solid transparent;white-space:nowrap;cursor:pointer;margin-bottom:-1px
+}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+
+/* ---------- 表格 ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#FBF8F2;font-weight:600;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.en,th.en{font-family:var(--en);font-size:15px}
+td .cn{color:var(--ink3);font-size:13px}
+
+/* ---------- 单词卡 ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}}
+.wordcard{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;
+  cursor:pointer;min-height:96px;display:flex;flex-direction:column;justify-content:space-between
+}
+.wordcard .w{font-family:var(--en);font-size:22px;font-weight:600;letter-spacing:.01em}
+.wordcard .p{font-size:12px;color:var(--ink3);margin-top:2px}
+.wordcard .c{font-size:13.5px;color:var(--ink2);margin-top:8px;opacity:0}
+.wordcard.on .c{opacity:1}
+.wordcard .spk{align-self:flex-end;font-size:12px;color:var(--accent)}
+
+/* ---------- 答题 ---------- */
+.quizbar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin:14px 0 4px}
+.quizbar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.qmeta{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);letter-spacing:.03em;margin:10px 0 14px}
+.qmeta .src{color:var(--gold)}
+.stem{
+  font-family:var(--en);font-size:19px;line-height:1.65;white-space:pre-wrap;
+  margin:0 0 16px;color:var(--ink)
+}
+.stem .cnq{font-family:var(--zh);font-size:13.5px;color:var(--ink3);display:block;margin-top:4px;line-height:1.5}
+details.ctx{border:1px solid var(--line);border-radius:var(--r-sm);background:#FCFAF5;margin-bottom:14px}
+details.ctx summary{padding:9px 12px;cursor:pointer;font-size:13px;color:var(--ink2);font-weight:600}
+details.ctx .body{padding:0 14px 12px;font-family:var(--en);font-size:15px;line-height:1.75;white-space:pre-wrap;color:var(--ink)}
+details.ctx[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;
+  background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;
+  cursor:pointer;min-height:48px
+}
+.opt:hover{border-color:var(--ink3)}
+.opt .lt{
+  font-family:var(--en);font-size:14px;font-weight:600;width:24px;height:24px;flex-shrink:0;
+  border:1px solid var(--line2);border-radius:6px;display:flex;align-items:center;justify-content:center;
+  color:var(--ink2);margin-top:1px
+}
+.opt .tx{font-family:var(--en);font-size:16px;line-height:1.5}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .lt{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .lt{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .lt{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+
+.field{margin-top:14px}
+.field input{
+  width:100%;font-family:var(--en);font-size:18px;padding:11px 13px;
+  border:1px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink)
+}
+.field input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.field textarea{
+  width:100%;min-height:74px;font-family:var(--en);font-size:17px;padding:11px 13px;line-height:1.5;
+  border:1px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical
+}
+.field textarea:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.hintline{font-size:12px;color:var(--ink3);margin-top:6px}
+
+.passage{font-family:var(--en);font-size:16px;line-height:2;white-space:pre-wrap}
+.passage input{
+  width:96px;font-family:var(--en);font-size:15px;padding:2px 6px;margin:0 3px;
+  border:0;border-bottom:1.5px solid var(--ink3);border-radius:0;background:transparent;text-align:center
+}
+.passage input:focus{outline:0;border-bottom-color:var(--accent);background:var(--accent-soft)}
+.passage input.ok{border-bottom-color:var(--ok);color:var(--ok)}
+.passage input.bad{border-bottom-color:var(--bad);color:var(--bad)}
+
+.fb{border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin-top:18px;overflow:hidden}
+.fb .head{padding:11px 14px;font-weight:700;font-size:14.5px;display:flex;justify-content:space-between;align-items:center}
+.fb.ok .head{background:var(--ok-soft);color:var(--ok)}
+.fb.bad .head{background:var(--bad-soft);color:var(--bad)}
+.fb .body{padding:4px 14px 14px}
+.fb dl{margin:10px 0 0;display:grid;grid-template-columns:56px 1fr;gap:8px 10px;font-size:14px}
+.fb dt{color:var(--ink3);font-size:12.5px;letter-spacing:.04em;padding-top:2px}
+.fb dd{margin:0;color:var(--ink2);line-height:1.65}
+.fb dd.en{font-family:var(--en);font-size:15.5px;color:var(--ink)}
+.fb .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+
+/* ---------- 底部导航 ---------- */
+nav.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(247,243,236,.97);
+  border-top:1px solid var(--line2);padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+  display:flex;justify-content:space-around;max-width:760px;margin:0 auto
+}
+nav.tabbar button{
+  flex:1;background:none;border:0;padding:7px 2px;font-size:11.5px;color:var(--ink3);
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-height:50px
+}
+nav.tabbar button .gl{font-size:17px;line-height:1}
+nav.tabbar button[aria-current="true"]{color:var(--accent);font-weight:600}
+nav.tabbar button .dot{width:4px;height:4px;border-radius:2px;background:transparent}
+nav.tabbar button[aria-current="true"] .dot{background:var(--accent)}
+
+/* ---------- 讲评/统计 ---------- */
+.statline{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.statline:last-child{border-bottom:0}
+.statline .bar{grid-column:1 / -1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.statline .bar i{display:block;height:100%;background:var(--accent)}
+.statline .bar.low i{background:var(--bad)}
+.scorebig{font-family:var(--en);font-size:30px;font-weight:600}
+
+.kv{display:grid;grid-template-columns:84px 1fr;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--ink3);font-size:12.5px}
+.fval{font-family:var(--en);font-size:15.5px;line-height:1.6;color:var(--accent);padding:2px 0}
+
+.prow{padding:12px 0;border-bottom:1px dashed var(--line)}
+.prow:last-child{border-bottom:0}
+.prow .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.prow .pn{font-weight:600;font-size:14.5px;line-height:1.4}
+.prow .pv{font-family:var(--en);font-size:13px;color:var(--accent);white-space:nowrap}
+.prow .pd{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.6}
+.prow .pq{font-size:11.5px;color:var(--ink3);margin-top:4px}
+
+.stepline{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.stepline:last-child{border-bottom:0}
+.stepline .n{font-family:var(--en);font-size:20px;color:var(--accent);font-weight:600}
+.stepline .t{font-weight:600;font-size:14.5px}
+.stepline .d{font-size:13.5px;color:var(--ink2);margin-top:2px}
+
+.note{background:var(--gold-soft);border:1px solid #E8D6B4;border-radius:var(--r-sm);padding:11px 13px;font-size:13.5px;color:#6B4A16;line-height:1.6}
+.note b{color:#523506}
+
+.empty{text-align:center;padding:40px 18px;color:var(--ink3)}
+.empty .big{font-size:30px;font-family:var(--en);color:var(--line2);margin-bottom:8px}
+
+footer.colophon{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:1.7}
+
+@media print{
+  nav.tabbar,header.top,.btn,.btnrow,.quizbar,.tabs{display:none!important}
+  body{background:#fff}
+  .app{max-width:none;padding:0}
+  .panel,.rowlist{box-shadow:none;break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== 登录 ===== */
+body.auth header.top{display:none}
+body.auth nav.tabbar{display:none!important}
+body.auth .app{max-width:760px;padding-bottom:24px}
+.authwrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px 0}
+.authcard{width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.authcard h1{font-size:23px;margin:6px 0 4px;letter-spacing:.01em}
+.authcard .tabs{margin:16px -20px 0;padding:0 20px}
+#who{max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+/* 选项长句时更宽松 */
+.opt .tx{font-size:15.5px}
+.opt{padding:12px 13px}
+.stem{font-size:18px}
+/* 同步码框 */
+#codeBox textarea{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.5;min-height:110px;word-break:break-all}
+.passage input{min-width:96px}
+@media(max-width:420px){.stem{font-size:17px}.opt .tx{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="kicker">译林版（三起）· 六年级上册 · 2026 秋</span>
+      <h1>英语练习台 <small>U1–U8 · 单选 + 变式</small></h1>
+    </div>
+    <div class="top-right"><span class="chip accent" id="who">同学</span></div>
+  </header>
+  <main id="view"></main>
+</div>
+<nav class="tabbar" id="nav" aria-label="主导航" style="display:none">
+  <button data-nav="home" aria-current="true"><span class="gl">✎</span>练习<span class="dot"></span></button>
+  <button data-nav="know"><span class="gl">▤</span>知识<span class="dot"></span></button>
+  <button data-nav="errors"><span class="gl">✓</span>错题<span class="dot"></span></button>
+  <button data-nav="teach"><span class="gl">▦</span>讲评<span class="dot"></span></button>
+  <button data-nav="me"><span class="gl">☺</span>我的<span class="dot"></span></button>
+</nav>
+<script>
+/* ===== 译林版（三起）六年级上册 2026 秋 · 单元知识库 =====
+   词汇/短语/语法依据《亮点给力·提优课时作业本》六上（译林版）单元小结页整理 */
+const UNITS = [
+{ id:'u1', no:'U1', title:'Try your best', cn:'全力以赴', theme:'勇气与尝试', src:'教材+教辅',
+  words:[['try','v.','尝试；努力'],['week','n.','周；星期'],['keep','v.','保持；一直'],['tree','n.','树'],['play','v./n.','表演；戏剧'],['last','adj.','上一个的'],['begin','v.','开始'],['ago','adv.','以前'],['top','n.','顶部'],['act','v.','表演'],['poster','n.','海报'],['practise','v.','练习'],['afraid','adj.','害怕的'],['forget','v.','忘记'],['remember','v.','记得'],['finish','v.','完成'],['movement','n.','动作'],['skill','n.','技能'],['ready','adj.','准备好的'],['snail','n.','蜗牛']],
+  phrases:[['try one\'s best','尽某人最大努力'],['act in a play','演话剧'],['give it a try','试一试'],['take part','参加'],['practise singing','练习唱歌'],['calm down','平静下来'],['begin to sing','开始唱歌'],['forget the words','忘词'],['keep doing sth','一直做某事'],['be difficult for sb','对某人来说很难'],['two weeks ago','两周前'],['ask sb to do sth','让某人做某事'],['in front of many people','在很多人面前'],['at the top of the tree','在树顶']],
+  patterns:[
+    {en:'Bobby, why don\'t you take part?', cn:'博比，你为什么不参加呢？', note:'Why don\'t you + 动词原形，提建议'},
+    {en:'There were a lot of words in the play.', cn:'这出戏里有很多台词。', note:'there be 的过去式，看后面名词单复数'},
+    {en:'Miss Li asked us to practise every day.', cn:'李老师让我们每天练习。', note:'ask sb to do sth'},
+    {en:'Don\'t forget to remember your lines.', cn:'别忘了记住你的台词。', note:'forget to do 事情还没做'}
+  ],
+  grammar:[
+    {t:'Why don\'t you…? 提建议', f:'Why don\'t you + 动词原形? ／ Why not + 动词原形? ／ What about + doing?', eg:'Why don\'t you take part in the play?', warn:'不能写成 Why not you / Why aren\'t you；后面一律跟动作本身'},
+    {t:'there be 的过去式', f:'There was + 单数/不可数 ／ There were + 复数', eg:'There was a poster on the wall. There were a lot of words.', warn:'看紧挨 be 的名词，不看 a lot of'},
+    {t:'forget / remember 的两个搭配', f:'forget/remember + to do（还没做） ／ + doing（已经做过）', eg:'Don\'t forget to bring it. / I remember watching her.', warn:'中文都像“记得/忘记”，只能靠时间先后判断'},
+    {t:'ask / help sb to do sth', f:'ask sb to do sth ／ help sb (to) do sth', eg:'She asked me to calm down.', warn:'help 后面的 to 可以省，ask 后面的 to 不能省'}
+  ],
+  traps:['Why not you take part? × → Why don\'t you take part? √','There was a lot of words. × → There were a lot of words. √','Lily practises to sing. × → practises singing √','Don\'t forget remembering. × → Don\'t forget to remember. √','I remember to watch her practise.（做过）→ watching √']
+},
+{ id:'u2', no:'U2', title:'Honesty', cn:'诚实', theme:'诚实与勇气', src:'教材+教辅',
+  words:[['storybook','n.','故事书'],['honesty','n.','诚实'],['honest','adj.','诚实的'],['lie','n./v.','谎言；说谎'],['truth','n.','真相'],['break','v.','弄坏（broke）'],['repair','v.','修理'],['poor','adj.','贫穷的'],['ox','n.','公牛（oxen）'],['nephew','n.','侄子；外甥'],['buyer','n.','买主'],['wolf','n.','狼（wolves）'],['sell','v.','卖（sold）'],['name','n.','名字；名声'],['watch','v.','看；照看'],['answer','v./n.','回答'],['cry','v.','哭（cried）'],['man','n.','男人（men）'],['old','adj.','老的；旧的'],['carefully','adv.','仔细地']],
+  phrases:[['a storybook about honesty','一本关于诚实的故事书'],['tell a lie','说谎'],['try to tell the truth','尽量说真话'],['repair the book carefully','仔细地把书修好'],['say sorry to sb','向某人道歉'],['search for the truth','寻找真相'],['away from home','离家在外'],['sell the ox','卖牛'],['get back','拿回'],['get a good name','得到好名声'],['watch the sheep at the hill','在山上放羊']],
+  patterns:[
+    {en:'Whose book is this? — It\'s Bobby\'s.', cn:'这是谁的书？——是博比的。', note:'whose + 名词；答语用名词所有格'},
+    {en:'I broke the glass, but I told the truth.', cn:'我打碎了杯子，但我讲了真话。', note:'break–broke；tell–told'},
+    {en:'Did you see my storybook yesterday? — No, I didn\'t.', cn:'你昨天看到我的故事书了吗？——没有。', note:'Did 问必须 did/didn\'t 答'},
+    {en:'It is important to be honest.', cn:'诚实很重要。', note:'It is + adj. + to do sth'}
+  ],
+  grammar:[
+    {t:'一般过去时四种句式', f:'肯定：主语+过去式 ／ 否定：主语+didn\'t+原形 ／ 一般疑问：Did+主语+原形? ／ 特殊疑问：疑问词+did+主语+原形?', eg:'He broke it. / He didn\'t break it. / Did he break it? / When did he break it?', warn:'did/didn\'t 后面一定回原形；be 动词的过去式不加 did'},
+    {t:'规则动词 -ed 四条加法', f:'一般 +ed ／ 以 e 结尾 +d ／ 辅音+y 变 y 为 i +ed ／ 重读闭音节双写 +ed', eg:'walk→walked, like→liked, cry→cried, stop→stopped', warn:'cry→cried，不是 cryed；stop→stopped 要双写'},
+    {t:'过去时间标志词', f:'yesterday / last week / … ago / just now / at that time', eg:'He found it on his way home yesterday.', warn:'看到这些词先定时态，再动笔'},
+    {t:'名词性物主代词', f:'mine / yours / his / hers / ours / theirs', eg:'It\'s mine. = It\'s my book.', warn:'名词性物主代词后面不能再加名词'}
+  ],
+  traps:['No, I don\'t. ×（回答 Did you…?）→ No, I didn\'t. √','He didn\'t broke it. × → didn\'t break √','It was a great fun. × → great fun √','Honesty are important. × → Honesty is important. √','in my way home × → on my way home √','The boy repaired the book careful. × → carefully √','He cryed. × → cried √']
+},
+{ id:'u3', no:'U3', title:'Great people', cn:'伟人', theme:'人物与贡献', src:'教材+教辅',
+  words:[['famous','adj.','著名的'],['cool','adj.','凉爽的；酷的'],['study','v./n.','研究；学习'],['call','v.','称呼；打电话'],['age','n.','年龄'],['difficult','adj.','困难的'],['dear','adj.','昂贵的'],['paper','n.','纸（不可数）'],['hero','n.','英雄（heroes）'],['scientist','n.','科学家'],['inventor','n.','发明家'],['dream','n./v.','梦想'],['farming','n.','农业；耕作'],['develop','v.','培育；发展'],['bamboo','n.','竹子'],['silk','n.','丝绸'],['musician','n.','音乐家'],['prize','n.','奖；奖品']],
+  phrases:[['in our own small way','以我们自己微小的方式'],['a famous scientist','一位著名的科学家'],['do the shopping','购物'],['hybrid rice','杂交水稻'],['enjoy the cool','乘凉'],['all over the world','全世界'],['be born','出生'],['pass away','去世'],['do a lot of studies on rice','对水稻做大量研究'],['come true','实现'],['grow up','长大'],['work on','从事；致力于'],['stay in the fields','待在田里'],['write on bamboo or silk','在竹简或丝绸上写字'],['use cheap things to make paper','用便宜的东西造纸'],['at first','起初']],
+  patterns:[
+    {en:'Who was Yuan Longping? — He was a Chinese rice scientist.', cn:'袁隆平是谁？——他是一位中国水稻科学家。', note:'Who 作主语 + was，不加 did'},
+    {en:'How did his dreams come true? — He worked hard.', cn:'他的梦想是怎么实现的？——他努力工作。', note:'How 问方式；did 后动词原形'},
+    {en:'Cai Lun used cheap things to make paper.', cn:'蔡伦用便宜的东西造纸。', note:'use A to do B'},
+    {en:'It was difficult, but he never gave up.', cn:'这很难，但他从未放弃。', note:'but 连接转折，写作高分句'}
+  ],
+  grammar:[
+    {t:'特殊疑问句（be 与实义动词）', f:'疑问词 + was/were + 主语? ／ 疑问词 + did + 主语 + 原形?', eg:'Who was he? / When did he develop it?', warn:'有 be 就不加 did；有 did 就回原形'},
+    {t:'词族：人、物、学科', f:'science→scientist／invent→inventor→invention／music→musician', eg:'Edison was an inventor. He made many inventions.', warn:'-ist/-or 指人，-ion/-ment 指物'},
+    {t:'be famous for / as', f:'be famous for + 特点/原因 ／ be famous as + 身份', eg:'He is famous for his songs. / She is famous as a writer.', warn:'for 后接原因，as 后接身份'},
+    {t:'名词复数与不可数', f:'hero→heroes；music/paper/silk 不可数', eg:'Many heroes are around us.', warn:'× musics / × a paper（表示“纸”时）'}
+  ],
+  traps:['He is born in 1930. × → He was born in 1930. √','He goed to school. × → went √','Many peoples came. × → Many people came. √','Everyone are here. × → Everyone is here. √','the answer of the question × → the answer to the question √','Cai Lun was a great invent. × → inventor √']
+},
+{ id:'u4', no:'U4', title:'Getting together', cn:'团聚', theme:'重阳节与家人', src:'教材+教辅',
+  words:[['grandmother','n.','祖母；外婆'],['grandfather','n.','祖父；外公'],['dinner','n.','正餐；晚餐'],['flower','n.','花'],['water','n./v.','水；浇水'],['daughter','n.','女儿'],['ninth','num.','第九'],['candle','n.','蜡烛'],['kid','n.','小孩'],['April','n.','四月'],['August','n.','八月'],['November','n.','十一月'],['March','n.','三月'],['July','n.','七月'],['smartphone','n.','智能手机'],['love','n./v.','爱']],
+  phrases:[['over the years','这些年来'],['tidy their home','整理他们的家'],['go climbing','去爬山'],['chat with sb','和某人聊天'],['play Chinese chess','下象棋'],['the Double Ninth Festival','重阳节'],['lunar month','农历月'],['show their love for','表达他们对……的爱'],['give them gifts','送他们礼物'],['wish sb a long life','祝某人长寿'],['blow out the candles','吹蜡烛'],['take a family photo','拍全家福']],
+  patterns:[
+    {en:'It\'s on the ninth day of the ninth lunar month.', cn:'它在农历九月初九。', note:'具体某一天用 on；序数词前加 the'},
+    {en:'We get together and have a big dinner.', cn:'我们聚在一起吃顿大餐。', note:'一般现在时描述习俗'},
+    {en:'We wish our grandparents a long life.', cn:'我们祝爷爷奶奶长寿。', note:'wish sb sth'},
+    {en:'They show their love for their grandparents.', cn:'他们向祖父母表达爱。', note:'show love for sb'}
+  ],
+  grammar:[
+    {t:'序数词与日期', f:'one→first, two→second, three→third, five→fifth, nine→ninth, twelve→twelfth, twenty→twentieth', eg:'on the ninth day = on the 9th day', warn:'ninth 去 e；twelfth 是 ve→f；具体某天用 on'},
+    {t:'on + 具体某一天', f:'on + 星期/日期/某天的上下午 ／ in + 年月季节 ／ at + 钟点', eg:'on April 4th / on Monday morning', warn:'in the ninth day ×'},
+    {t:'wish sb sth / show love for', f:'wish sb + 名词；show one\'s love for sb', eg:'We wish you good luck.', warn:'life 在这里用单数 a long life'},
+    {t:'一般过去时叙述节日经历', f:'主语 + 过去式 + 时间', eg:'Last year we climbed a mountain with Grandpa.', warn:'叙述去年的事整段都要过去时'}
+  ],
+  traps:['in the ninth day × → on the ninth day √','nineth × → ninth √','holded a party × → held √','cryed × → cried √','Look after they. × → Look after them. √','twelveth × → twelfth √']
+},
+{ id:'u5', no:'U5', title:'Keeping our city clean', cn:'保持城市清洁', theme:'城市清洁与责任', src:'教材+教辅',
+  words:[['fire','n.','火'],['admire','v.','钦佩'],['cleaning','n.','打扫'],['ground','n.','地面'],['skin','n.','皮；果皮'],['throw','v.','扔（threw）'],['fall','v.','掉落；摔倒（fell）'],['jogging','n.','慢跑'],['gate','n.','大门'],['group','n.','小组'],['start','v.','开始；成立'],['rubbish','n.','垃圾（不可数）'],['bin','n.','垃圾桶'],['plan','n./v.','计划']],
+  phrases:[['rubbish bin','垃圾桶'],['banana skin','香蕉皮'],['drop rubbish on the floor','把垃圾丢在地上'],['keep our city clean','保持我们的城市清洁'],['make a plan','制定计划'],['walk home','走回家'],['make the street dirty','把街道弄脏'],['fall down','摔倒'],['go plogging','边跑步边捡垃圾'],['pick up rubbish','捡垃圾'],['at the same time','同时'],['meet at the school gate','在校门口集合'],['on time','准时'],['do a great job','干得漂亮'],['start a cleaning group','成立清洁小组'],['sweep the ground','扫地'],['put ... in order','把……摆放整齐']],
+  patterns:[
+    {en:'What\'s your plan for Saturday?', cn:'你星期六有什么计划？', note:'plan for + 时间'},
+    {en:'I will pick up the banana skin.', cn:'我会把香蕉皮捡起来。', note:'will + 动词原形'},
+    {en:'It can keep us healthy and make our city clean.', cn:'它能让我们健康，让城市清洁。', note:'keep/make + 宾语 + 形容词'},
+    {en:'Please pick up the rubbish and put it into the bin.', cn:'请把垃圾捡起来放进垃圾桶。', note:'祈使句用原形'}
+  ],
+  grammar:[
+    {t:'一般将来时 will', f:'主语 + will + 动词原形 ／ won\'t + 原形 ／ Will + 主语 + 原形?', eg:'I will pick it up. / Will you come? — Yes, I will.', warn:'will 后永远原形，不加 s/ed/ing'},
+    {t:'keep / make + 宾语 + 形容词', f:'keep sb/sth + adj. ／ make sb/sth + adj.', eg:'keep us healthy / make the street dirty', warn:'形容词不变副词，不加 -ly'},
+    {t:'What\'s your plan for…?', f:'What\'s your plan for + 时间/事情?', eg:'What\'s your plan for the weekend?', warn:'介词用 for，不用 of'},
+    {t:'不可数名词 rubbish', f:'rubbish / litter / waste 不可数', eg:'a piece of rubbish / much rubbish', warn:'× rubbishes / × many rubbishes'}
+  ],
+  traps:['pick up it × → pick it up √','many rubbishes × → much rubbish √','Rubbish make the city dirty. × → makes √','We should to keep it clean. × → should keep √','There are some rubbish. × → There is some rubbish. √']
+},
+{ id:'u6', no:'U6', title:'Going green', cn:'绿色生活', theme:'环保与节约', src:'教材+教辅',
+  words:[['light','n.','灯；光'],['colour','n./v.','颜色；给……上色'],['hour','n.','小时'],['last','v.','持续'],['vegetable','n.','蔬菜'],['tap','n.','水龙头'],['both','pron./adj.','两者都'],['side','n.','一边；面'],['project','n.','项目'],['save','v.','节约；拯救'],['electricity','n.','电（不可数）'],['brush','v.','刷'],['tooth','n.','牙齿（teeth）'],['waste','v./n.','浪费；废物'],['plastic','n./adj.','塑料']],
+  phrases:[['go green','过绿色生活'],['turn off the tap','关水龙头'],['turn off the lights','关灯'],['walk to school','步行上学'],['use a cloth bag','使用布袋'],['use both sides of the paper','纸的两面都用'],['eat up all the food','把食物吃光'],['live a green life','过绿色生活'],['help the Earth','帮助地球'],['Earth Day','地球日'],['do a project','做一个项目'],['make a poster','做海报'],['join me','加入我'],['Earth Hour','地球一小时'],['brush one\'s teeth','刷牙'],['in the long run','从长远看']],
+  patterns:[
+    {en:'Will you take part? — Yes, I will. / No, I won\'t.', cn:'你会参加吗？——会。/ 不会。', note:'Will 问用 will/won\'t 答'},
+    {en:'What will you draw, Billy? — I will draw a rubbish bin.', cn:'比利，你要画什么？——我要画一个垃圾桶。', note:'疑问词 + will + 主语 + 原形'},
+    {en:'We should turn off the lights when we leave.', cn:'离开时我们应该关灯。', note:'should + 原形；when 引导时间状语从句'},
+    {en:'Using both sides of the paper is a good way.', cn:'纸的两面都用是个好办法。', note:'动名词作主语，谓语用单数'}
+  ],
+  grammar:[
+    {t:'Will you…? 及答语', f:'Will you + 原形? — Yes, I will. / No, I won\'t.', eg:'Will you join us? — Yes, I will.', warn:'不能用 Yes, I do. 回答 Will 问句'},
+    {t:'will 的特殊疑问句', f:'疑问词 + will + 主语 + 动词原形?', eg:'What will you draw? / Why will you draw it?', warn:'will 后不加 s、不加 ed'},
+    {t:'both / all / each', f:'both + 复数（两者）／ all + 复数（三者以上）／ each + 单数', eg:'both sides of the paper', warn:'every 后面接单数名词'},
+    {t:'动名词作主语', f:'Doing sth + is + adj.', eg:'Reusing old bottles is good.', warn:'谓语用单数 is'}
+  ],
+  traps:['Will you come? — Yes, I do. × → Yes, I will. √','save energies × → save energy √','We should to plant trees. × → should plant √','Reuse old things are good. × → is good √','brush our tooths × → teeth √']
+},
+{ id:'u7', no:'U7', title:'Old things, new life', cn:'旧物新用', theme:'旧物改造与创意', src:'教材+教辅',
+  words:[['clever','adj.','聪明的'],['bottle','n.','瓶子'],['cardboard','n.','硬纸板'],['button','n.','纽扣；按钮'],['happen','v.','发生'],['hat','n.','帽子'],['truck','n.','卡车'],['sort','v.','分类'],['recycle','v.','回收利用'],['grey','adj.','灰色的'],['glass','n.','玻璃'],['machine','n.','机器']],
+  phrases:[['glass box','玻璃箱'],['ways to use old things','利用旧物的方法'],['show strong feelings','表达强烈的情感'],['write a report','写报告'],['an art project','一个艺术项目'],['do with','处理'],['make ... with ...','用……做……'],['burn rubbish','烧垃圾'],['throw away','扔掉'],['in any way','以任何方式'],['turn ... into ...','把……变成……'],['a wonderful journey','一段美妙的旅程'],['recycling bin','回收箱'],['get on a truck','上卡车'],['make friends with','与……交朋友'],['recycling centre','回收中心'],['put ... into different groups','分类放进不同组'],['go into a machine','进入机器'],['go to sleep','去睡觉'],['old and broken','又旧又破']],
+  patterns:[
+    {en:'What a beautiful picture!', cn:'多美的一幅画呀！', note:'What + a/an + 形容词 + 名词'},
+    {en:'How wonderful the show is!', cn:'演出多精彩呀！', note:'How + 形容词 + 主语 + 谓语'},
+    {en:'We can turn an old bottle into a vase.', cn:'我们可以把旧瓶子变成花瓶。', note:'turn A into B'},
+    {en:'What happened? — An old bottle fell off the truck.', cn:'发生什么了？——一个旧瓶子从卡车上掉下来。', note:'happen 是不及物动词'}
+  ],
+  grammar:[
+    {t:'感叹句 What / How', f:'What + a/an + adj. + 名词! ／ How + adj./adv. + 主语 + 谓语!', eg:'What a clever boy! / How clever the boy is!', warn:'感叹名词用 What，感叹形容词用 How'},
+    {t:'turn into / make out of', f:'turn A into B（变成）／ make B out of A（用 A 做成 B）', eg:'He turned the jar into a pen holder.', warn:'介词不能互换'},
+    {t:'can be + 过去分词', f:'情态动词 + be + 过去分词', eg:'Paper can be recycled.', warn:'主语是“被处理”的东西时用被动'},
+    {t:'What happened?', f:'What happened (to sb/sth)?', eg:'What happened to your hat?', warn:'不能说 What did you happen?'}
+  ],
+  traps:['turn the bottle in a vase × → into √','make a bag of old clothes × → out of √','cutted × → cut √','a piece of papers × → paper √','What clever boy! × → What a clever boy! √']
+},
+{ id:'u8', no:'U8', title:'Then and now', cn:'过去与现在', theme:'生活变化', src:'教材+教辅',
+  words:[['e-book','n.','电子书'],['meeting','n.','会议'],['smart','adj.','智能的；聪明的'],['surprise','n.','惊喜'],['change','v./n.','改变；变化'],['life','n.','生活；生命'],['office','n.','办公室'],['pay','v.','支付（paid）'],['cash','n.','现金'],['helper','n.','帮手'],['technology','n.','技术'],['online','adj./adv.','在线的']],
+  phrases:[['high-speed train','高铁'],['miss sb a lot','很想念某人'],['be apart','分开'],['for work and play','为了工作和娱乐'],['online meeting','线上会议'],['in the past','在过去'],['compare things','比较事物'],['interview someone','采访某人'],['a smart robot','一个智能机器人'],['every time','每次'],['give sb a surprise','给某人一个惊喜'],['on the screen','在屏幕上'],['changes in one\'s life','某人生活中的变化'],['write letters','写信'],['on the internet','在网上'],['spend a lot of time','花很多时间'],['travel very fast','行驶得很快'],['work in an office','在办公室工作'],['these days','如今'],['work from home','在家工作'],['pay in cash','用现金支付'],['shop online','网上购物'],['pay on my smartphone','用手机支付']],
+  patterns:[
+    {en:'Mum, what was your life like in the past?', cn:'妈妈，你过去的生活是什么样的？', note:'What be sth like?'},
+    {en:'What\'s wrong with the robot?', cn:'机器人怎么了？', note:'What\'s wrong with…?'},
+    {en:'And we spent a lot of time on the road then.', cn:'那时我们花很多时间在路上。', note:'spend … on sth'},
+    {en:'In the past, people wrote letters. Now they send emails.', cn:'过去人们写信，现在他们发邮件。', note:'过去与现在对比，时态分开'}
+  ],
+  grammar:[
+    {t:'What be sth like?', f:'What is/was + 主语 + like?', eg:'What was your life like in the past?', warn:'不能说 How was your life like'},
+    {t:'What\'s wrong with…?', f:'What\'s wrong with + sb/sth?', eg:'What\'s wrong with the robot?', warn:'介词用 with'},
+    {t:'spend … on sth', f:'sb + spend(s) + 时间/金钱 + on sth ／ (in) doing sth', eg:'We spent a lot of time on the road.', warn:'主语必须是人'},
+    {t:'There be 与 used to', f:'There was/were … then. ／ sb used to + 原形', eg:'There was no Internet then. He used to walk.', warn:'used to do ≠ be used to doing'}
+  ],
+  traps:['There were a shop. × → There was a shop. √','He used to walked. × → used to walk √','How was your life like? × → What was your life like? √','more easier × → easier √','Now people used to use phones.（现在）→ Now people use phones. √']
+}
+];
+
+const PASSAGES = {
+ C1:{ title:'完形填空 · 公园清洁行动',
+  text:"Last Saturday, our class went to the park to __1__ up rubbish. Miss Li told us to __2__ at the school gate at 8 a.m. We took gloves and big bags __3__ us.\n\nAt first, the park looked clean. But when we walked near the lake, we found lots of bottles and paper on the ground. Sam picked __4__ a banana skin and put it into the bin. Lily and I worked __5__ the same time and talked about our plan.\n\n\u201cIt's hard work,\u201d said Lily. \u201cYes, __6__ we can make the park beautiful again,\u201d I said. Two hours later, the park was much __7__ . An old man said, \u201cThank you. You did a great __8__ !\u201d\n\nOn our way home, Miss Li said, \u201cIf everyone __9__ a small thing, our city will be clean.\u201d I think she is __10__ ." },
+ R1:{ title:'阅读理解 · 屠呦呦',
+  text:"Tu Youyou is a great Chinese scientist. She was born in 1930 in Ningbo. When she was young, she loved reading and asking questions. Later she studied medicine at university.\n\nIn 1969, Tu Youyou began to work on a new medicine for malaria (\u759f\u75be). The work was very difficult. She and her team tried hundreds of times. They read many old Chinese books and found a plant called qinghao (\u9752\u84bf). At last, in 1972, they got a special thing from it. It could save people's lives.\n\nIn 2015, Tu Youyou won the Nobel Prize. She was the first Chinese woman to win a science Nobel Prize. \u201cIt is a prize for all Chinese scientists,\u201d she said.\n\nToday Tu Youyou is over ninety, but she still works hard. She says, \u201cScience is never easy. You must keep trying.\u201d" },
+ INIT1:{ title:'首字母填空 · 生活的变化',
+  text:"Life has c___(1) a lot. In the past, my grandpa w___(2) letters to his friends. Now he s___(3) emails on the internet. There was no Internet in his village then, but now we can have an online m___(4) at home.\n\nMy grandma u___(5) to walk to the market every day. Now she s___(6) online and pays on her s___(7). She says life is much more c___(8) now." }
+};
+
+/* 题库：150 题，依据《亮点给力·提优课时作业本》六上 + 教材单元整理 */
+const BANK = [{"id": "u1-01","u": "u1","lv": 1,"tag": "verb_pattern","p": "Why don't you…? 提建议","w": "Why don't you + 动词原形 表示“你为什么不……呢”，用来提建议；不能写成 Why not you / Why aren't you。","k": "提建议三兄弟：Why don't you do…? / Why not do…? / What about doing…? 后面都跟动作本身。","q": "— ______ take part in the play, Bobby?\n— Good idea!","o": ["Why not you","Why don't you","Why you don't","Why aren't you"],"a": 1},{"id": "u1-02","u": "u1","lv": 2,"tag": "there_be","p": "there be 的过去式与主谓一致","w": "two weeks ago 是过去时间；a lot of words 是复数，所以用 There were。","k": "There was + 单数/不可数；There were + 复数。看紧挨着 be 的那个名词，不看 a lot of。","q": "There ______ a lot of words in the play two weeks ago.","o": ["was","were","is","are"],"a": 1},{"id": "u1-03","u": "u1","lv": 1,"tag": "there_be","p": "there be 单数","w": "a poster 是单数，long ago 是过去时间，用 There was。","k": "There was a poster on the wall.（单数）／There were two posters.（复数）","q": "There ______ a poster on the wall long ago.","o": ["was","were","are","be"],"a": 0},{"id": "u1-04","u": "u1","lv": 2,"tag": "verb_pattern","p": "practise doing sth","w": "practise 后面固定接动名词，practise singing 练习唱歌。","k": "同类只接 doing 的动词：practise, enjoy, finish, keep, mind, give up, be good at。记成“练习享受完成，坚持放弃擅长”。","q": "Lily practises ______ every morning before school.","o": ["sing","sings","singing","to sing"],"a": 2},{"id": "u1-05","u": "u1","lv": 3,"tag": "verb_pattern","p": "forget to do 与 forget doing","w": "“别忘了记台词”＝事情还没做，用 forget to do。forget doing 是“忘记做过某事”。","k": "remember/forget + to do：事情还没做；+ doing：事情已经做过。对比：Don't forget to bring it.（还没带）／I forgot bringing it.（带过了，忘了）","q": "Don't forget ______ the words before the show.","o": ["remember","to remember","remembering","remembered"],"a": 1},{"id": "u1-06","u": "u1","lv": 3,"tag": "verb_pattern","p": "remember doing sth","w": "“记得看过她练习”是已经发生的事，用 remember doing。","k": "remember doing = 记得做过；remember to do = 记得要做。中文都像“记得”，靠时间先后分。","q": "I remember ______ her practise at the top of the tree.","o": ["watch","to watch","watching","watched"],"a": 2},{"id": "u1-07","u": "u1","lv": 2,"tag": "prep_time","p": "be difficult for sb","w": "“对某人来说很难”用 It is + adj. + for sb + to do sth，介词固定用 for。","k": "It is + 形容词 + for sb + to do sth：It was difficult for me to act.／It is easy for him to swim. 若形容词是 kind/nice/good（评价人的品质），才用 of。","q": "It was difficult ______ me to act in front of many people.","o": ["for","to","of","with"],"a": 0},{"id": "u1-08","u": "u1","lv": 1,"tag": "past_form","p": "一般过去时","w": "but 后面的 forgot 说明整句讲的是过去，try 要用过去式 tried。","k": "try → tried（辅音字母+y，变 y 为 i 加 ed）；同类的 study→studied, cry→cried, carry→carried。","q": "Sam ______ his best, but he still forgot the words.","o": ["try","tries","tried","trying"],"a": 2},{"id": "u1-09","u": "u1","lv": 1,"tag": "verb_pattern","p": "ask sb to do sth","w": "ask sb to do sth 让某人做某事，to 不能省。","k": "同类：ask/tell/want/would like/teach sb to do sth。否定是 ask sb not to do sth。","q": "Miss Li asked us ______ part in the play.","o": ["take","to take","taking","took"],"a": 1},{"id": "u1-10","u": "u1","lv": 2,"tag": "verb_pattern","p": "keep doing sth","w": "keep 后面接动名词，表示“不停地做”。","k": "keep doing 一直做（强调反复）；keep on doing 继续做。考卷上 keep 后面出现 to do 一律错。","q": "The snail was slow, but it kept ______ .","o": ["move","to move","moving","moved"],"a": 2},{"id": "u1-11","u": "u1","lv": 1,"tag": "wh_word","p": "When 问时间","w": "答语 Two weeks ago 是时间，所以用 When 提问。","k": "问时间 When；问地点 Where；问原因 Why；问方式 How；问人 Who。先看答语是什么，再选疑问词。","q": "— ______ did the play begin?\n— Two weeks ago.","o": ["What","When","Why","How"],"a": 1},{"id": "u1-12","u": "u1","lv": 2,"tag": "past_form","p": "calm down 的过去式","w": "and 前后时态一致，began 是过去式，所以 calm 也要用过去式 calmed；calm down 是“平静下来”。","k": "down 是副词，动词 + 副词的结构：calm down, sit down, come down, fall down。","q": "After a deep breath, she ______ down and began to sing.","o": ["calm","calmed","calms","calming"],"a": 1},{"id": "u1-13","u": "u1","lv": 2,"tag": "continuous","p": "现在进行时","w": "are 已经给出，说明是现在进行时，act 要变 acting。","k": "现在进行时 = be + doing，常和 Look! / Listen! / now 连用。act → acting 直接加 ing。","q": "The children are ______ (act) in a play in the school hall.","o": [],"a": 0,"ans": "acting","type": "fill"},{"id": "u1-14","u": "u1","lv": 1,"tag": "past_form","p": "and 连接两个过去式","w": "tried 是过去式，and 后面的 finish 也要用过去式 finished。","k": "并列谓语时态必须一致：He tried his best and finished the race. 不能一过一现。","q": "He tried his best and ______ (finish) the race at last.","o": [],"a": 0,"ans": "finished","type": "fill"},{"id": "u1-15","u": "u1","lv": 2,"tag": "word_family","p": "名词复数 movements","w": "a lot of 后面接可数名词复数，movement → movements（动作）。","k": "movement 由 move + -ment 构成，是可数名词；a lot of movements 很多动作。","q": "The play has a lot of ______ (movement) and songs.","o": [],"a": 0,"ans": "movements","type": "fill"},{"id": "u2-01","u": "u2","lv": 1,"tag": "past_yesno","p": "Did 问句的简答","w": "Did 提问必须用 did 回答，不能用 don't。","k": "Did you…? — Yes, I did. / No, I didn't. 这是六上最高频失分点：问句用 Did，答句绝不能出现 do/don't。","q": "— Did you see my storybook yesterday?\n— No, I ______ .","o": ["don't","didn't","wasn't","haven't"],"a": 1},{"id": "u2-02","u": "u2","lv": 1,"tag": "past_form","p": "过去时并列谓语","w": "but 后面的 later 也指过去，两个动词都要用过去式：broke, repaired。","k": "break–broke–broken；repair 是规则动词 repair→repaired。一句里两个动作先后发生，都用过去式。","q": "Sam ______ the book, but he ______ it later.","o": ["breaks; repairs","broke; repaired","broke; repairs","break; repaired"],"a": 1},{"id": "u2-03","u": "u2","lv": 2,"tag": "past_neg","p": "didn't + 动词原形","w": "didn't 已经表示过去，后面的动词必须回原形 tell。","k": "否定句三步：找过去式 → 换成 didn't → 动词还原。didn't told 是最典型的错法。","q": "He didn't ______ the truth at first.","o": ["told","tell","tells","telling"],"a": 1},{"id": "u2-04","u": "u2","lv": 1,"tag": "wh_word","p": "Where 问地点","w": "答语 Into the bin 表示地点，所以用 Where。","k": "Where did you put it? 注意 put–put–put 三同形，did 后面仍然是 put。","q": "— ______ did you put the broken glass?\n— Into the bin.","o": ["What","Where","When","Who"],"a": 1},{"id": "u2-05","u": "u2","lv": 1,"tag": "past_form","p": "tell a lie 的过去式","w": "and 后面的 was 说明是过去，tell 要用过去式 told。","k": "tell–told–told；tell a lie 说谎，tell the truth 说真话，tell sb sth 告诉某人某事。","q": "My brother ______ a lie, and my mother was angry.","o": ["tell","tells","told","telling"],"a": 2},{"id": "u2-06","u": "u2","lv": 1,"tag": "past_form","p": "say sorry to sb","w": "after class 指已经发生的事，say 用过去式 said。","k": "say–said–said；say sorry to sb 向某人道歉，say hello to sb 向某人问好。","q": "The boy ______ sorry to his teacher after class.","o": ["say","says","said","saying"],"a": 2},{"id": "u2-07","u": "u2","lv": 2,"tag": "wh_word","p": "Who 作主语提问","w": "答语 Bobby did 说明问的是“谁”，指人用 Who；Who 在句中作主语，后面直接跟动词，不加 did。","k": "Who broke the window? 主语提问时不用 did，因为 Who 本身就是主语。对比：Who did you see?（Who 是宾语才用 did）","q": "— ______ broke the window?\n— Bobby did.","o": ["What","Who","Whose","Which"],"a": 1},{"id": "u2-08","u": "u2","lv": 1,"tag": "word_family","p": "形容词变副词","w": "修饰动词 repaired 要用副词 carefully。","k": "形容词 + ly = 副词：careful→carefully, quick→quickly, slow→slowly。但 hard, fast, early 形容词副词同形。","q": "He repaired the book ______ (careful).","o": ["careful","carefully","care","careless"],"a": 1},{"id": "u2-09","u": "u2","lv": 1,"tag": "past_form","p": "sell 的过去式","w": "because 从句用 needed（过去），主句也用过去式 sold。","k": "sell–sold–sold；buy–bought–bought。sell 是“卖”，buy 是“买”，方向相反不要混。","q": "The poor man ______ his ox because his family needed money.","o": ["sell","sells","sold","selling"],"a": 2},{"id": "u2-10","u": "u2","lv": 2,"tag": "verb_pattern","p": "It is + adj. + to do","w": "It 是形式主语，真正的主语是 to be honest，to 不能省。","k": "It is important to be honest. = To be honest is important. 常考形容词：important, easy, difficult, good, nice, hard。","q": "It is important ______ honest with our friends.","o": ["be","to be","being","be to"],"a": 1},{"id": "u2-11","u": "u2","lv": 1,"tag": "be_past","p": "How was…?","w": "答语 It was great fun 是过去时，问句也要用 was。","k": "How was your weekend/holiday/school today? 回答 It was…。有 be 动词时疑问句把 was 提前，不加 did。","q": "— How ______ your weekend?\n— It was great fun.","o": ["is","was","did","does"],"a": 1},{"id": "u2-12","u": "u2","lv": 1,"tag": "past_form","p": "last year 提示过去时","w": "last year 是过去时间标志，watch 用过去式 watched。","k": "过去时间标志词：yesterday, last week/year, … ago, just now, in 2020, at that time。看到就把动词变过去式。","q": "The wolf ______ the sheep on the hill every day last year.","o": ["watch","watches","watched","watching"],"a": 2},{"id": "u2-13","u": "u2","lv": 2,"tag": "sva","p": "抽象名词作主语","w": "作主语要用名词 honesty，位于句首大写；抽象名词不可数，谓语用 is。","k": "Honesty is the best policy. 诚实为上策。同类：Happiness is important. / Friendship is precious. 谓语都用单数。","q": "______ (honest) is the best policy.","o": [],"a": 0,"ans": "Honesty","type": "fill"},{"id": "u2-14","u": "u2","lv": 2,"tag": "past_neg","p": "过去时否定","w": "after 从句是过去，feel 的否定用 didn't feel，feel 保持原形。","k": "didn't + 原形；feel–felt–felt。注意 didn't felt 是错法。","q": "He ______ (not feel) good after he told a lie.","o": [],"a": 0,"ans": "didn't feel","type": "fill"},{"id": "u2-15","u": "u2","lv": 1,"tag": "past_form","p": "come 的过去式","w": "yesterday 是过去时间，come 的过去式是 came。","k": "come–came–come；go–went–gone。这两个最常写错成 comed/goed。","q": "Many people ______ (come) to see the buyer yesterday.","o": [],"a": 0,"ans": "came","type": "fill"},{"id": "u3-01","u": "u3","lv": 1,"tag": "be_past","p": "Who was…? 问身份","w": "答语 He was… 说明问的是过去的人，Who 作主语时后面直接跟 was，不加 did。","k": "Who was Yuan Longping? — He was a Chinese rice scientist. 主语提问：Who + be + 其他。","q": "— Who ______ Yuan Longping?\n— He was a Chinese rice scientist.","o": ["is","was","did","does"],"a": 1},{"id": "u3-02","u": "u3","lv": 1,"tag": "prep_time","p": "be born in + 年份/地点","w": "年份、月份、地点前用 in；只有具体到某一天才用 on。","k": "be born in 1930 / in Beijing；be born on May 1st。这是六上必考的介词分工。","q": "Yuan Longping was born ______ 1930.","o": ["on","in","at","of"],"a": 1},{"id": "u3-03","u": "u3","lv": 2,"tag": "verb_pattern","p": "help sb (to) do sth","w": "help 后面接动词原形或带 to 的不定式，但不能用 feeding/feeds。","k": "help sb do sth = help sb to do sth。help 后面永远不接 doing。","q": "He developed hybrid rice and helped ______ people all over the world.","o": ["feed","fed","feeding","feeds"],"a": 0},{"id": "u3-04","u": "u3","lv": 2,"tag": "verb_pattern","p": "use sth to do sth","w": "“用便宜的东西造纸”，to make 表目的，用不定式。","k": "use A to do B 用 A 做 B；be used to do 被用来做。注意 used to do 是“过去常常”，三个长得像要分清。","q": "Cai Lun used cheap things ______ paper.","o": ["make","to make","making","made"],"a": 1},{"id": "u3-05","u": "u3","lv": 2,"tag": "past_form","p": "never + 过去式","w": "讲古人的事整段用过去时，give up 的过去式是 gave up。","k": "give–gave–given；give up 放弃。never 只是副词，不改变时态。","q": "It was very difficult at first, but he never ______ .","o": ["give up","gave up","gives up","giving up"],"a": 1},{"id": "u3-06","u": "u3","lv": 2,"tag": "wh_word","p": "How 问方式","w": "答语讲的是“怎么做到的”（努力、待在田里），问方式用 How。","k": "How did his dreams come true? = 他的梦想是怎么实现的？答语常以 By doing… / He worked hard… 开头。","q": "— ______ did his dreams come true?\n— He worked hard and stayed in the fields.","o": ["What","Why","How","When"],"a": 2},{"id": "u3-07","u": "u3","lv": 2,"tag": "word_family","p": "music 与 musician","w": "第一空指人，用 musician（可数）；第二空 music 不可数，没有复数。","k": "music 音乐（不可数）→ musician 音乐家（可数）；musical 是形容词“音乐的”。同类：science→scientist, invent→inventor。","q": "Beethoven was a great ______ , and his ______ is still popular today.","o": ["musician; music","music; musician","musician; musics","musical; music"],"a": 0},{"id": "u3-08","u": "u3","lv": 1,"tag": "plural","p": "以 o 结尾的名词复数","w": "hero 的复数是 heroes，加 -es。","k": "加 -es 的：heroes, potatoes, tomatoes, mangoes；只加 -s 的例外：photos, pianos, radios, zoos。","q": "Many ______ are around us — our parents, our teachers and our friends.","o": ["hero","heros","heroes","heroies"],"a": 2},{"id": "u3-09","u": "u3","lv": 1,"tag": "word_family","p": "science → scientist","w": "指人要用 scientist，-ist 表示“……家/人”。","k": "science 科学 → scientist 科学家 → scientific 科学的。同类：art→artist, piano→pianist, tour→tourist。","q": "Tu Youyou is a great ______ . We are proud of her.","o": ["science","scientist","scientific","sciences"],"a": 1},{"id": "u3-10","u": "u3","lv": 2,"tag": "plural","p": "do studies on sth","w": "a lot of 后接可数名词复数，study 作名词“研究”复数是 studies。","k": "do a lot of studies on sth 对……做大量研究。study 既可作动词（学习）也可作名词（研究/书房）。","q": "He did a lot of ______ on rice.","o": ["study","studies","studying","studied"],"a": 1},{"id": "u3-11","u": "u3","lv": 2,"tag": "phrase_fill","p": "be famous for / as","w": "因某特点或成就而著名用 be famous for；作为某种身份而著名用 be famous as。","k": "be famous for + 特点/原因：famous for his ideas；be famous as + 身份：famous as a writer。","q": "Confucius was famous ______ his ideas about how to be a good person.","o": ["for","as","of","in"],"a": 0},{"id": "u3-12","u": "u3","lv": 1,"tag": "past_form","p": "pass away 的过去式","w": "in 2021 是过去时间，pass 用过去式 passed。","k": "pass away 是“去世”的委婉说法；pass–passed–passed。","q": "Yuan Longping ______ in 2021. We will always remember him.","o": ["pass away","passed away","passes away","passing away"],"a": 1},{"id": "u3-13","u": "u3","lv": 1,"tag": "prep_time","p": "write on + 材料","w": "“在竹简或丝绸上写字”用 on，表示在某个表面之上。","k": "on bamboo or silk 在竹简或丝绸上；write with a pen 用笔写（工具用 with）。","q": "At first, people wrote ______ bamboo or silk.","o": ["in","on","at","with"],"a": 1},{"id": "u3-14","u": "u3","lv": 2,"tag": "word_family","p": "invent → inventor","w": "指人用 -or 结尾的 inventor（发明家）。","k": "invent 发明（动词）→ inventor 发明家（人）→ invention 发明物（东西）。三个词一张表记。","q": "Cai Lun was a great ______ (invent).","o": [],"a": 0,"ans": "inventor","type": "fill"},{"id": "u3-15","u": "u3","lv": 1,"tag": "past_form","p": "grow up 的过去式","w": "and later 说明是过去的事，grow 用过去式 grew。","k": "grow–grew–grown；grow up 长大，grow rice 种水稻。","q": "He ______ (grow) up in a small village and later studied farming.","o": [],"a": 0,"ans": "grew","type": "fill"},{"id": "u3-16","u": "u3","lv": 2,"tag": "word_family","p": "invention 名词复数","w": "many 后接可数名词复数，发明物用 invention → inventions。","k": "many great inventions 许多伟大的发明。inventor 是人，invention 是物，考试最爱在这里设陷阱。","q": "Edison made many great ______ (invent).","o": [],"a": 0,"ans": "inventions","type": "fill"},{"id": "u3-17","u": "u3","lv": 2,"tag": "past_form","p": "develop 的过去式","w": "in 1973 是过去时间，develop 加 -ed。","k": "develop 培育；发展 → developed 发达的；developing 发展中的。developed hybrid rice 培育出杂交水稻。","q": "Yuan Longping ______ (develop) hybrid rice in 1973.","o": [],"a": 0,"ans": "developed","type": "fill"},{"id": "u4-01","u": "u4","lv": 1,"tag": "prep_time","p": "具体某一天用 on","w": "具体到“九月初九这一天”，用介词 on。","k": "in + 年/月/季节；on + 具体某天/某天的上下午；at + 钟点。on the ninth day of the ninth lunar month。","q": "The Double Ninth Festival is ______ the ninth day of the ninth lunar month.","o": ["in","on","at","for"],"a": 1},{"id": "u4-02","u": "u4","lv": 2,"tag": "ordinal","p": "nine → ninth","w": "序数词 ninth 去掉 nine 里的 e 再加 th；前面要加 the。","k": "特殊序数词：one→first, two→second, three→third, five→fifth, nine→ninth, twelve→twelfth。第九天 the ninth day。","q": "It's on the ______ day of the ninth lunar month.","o": ["nine","ninth","nineth","ninthth"],"a": 1},{"id": "u4-03","u": "u4","lv": 2,"tag": "ordinal","p": "twelve → twelfth","w": "twelve 变序数词要把 ve 改成 f 再加 th。","k": "December is the twelfth month. 缩写 12th。同类：five→fifth, twelve→twelfth 都要 ve→f。","q": "December is the ______ month of a year.","o": ["twelve","twelveth","twelfth","twelvth"],"a": 2},{"id": "u4-04","u": "u4","lv": 1,"tag": "past_form","p": "have 的过去式","w": "last year 是过去时间，have 用过去式 had。","k": "have–had–had；have a big dinner 吃顿大餐。","q": "We ______ a big dinner together last year.","o": ["have","had","has","having"],"a": 1},{"id": "u4-05","u": "u4","lv": 1,"tag": "wh_word","p": "When 问时间","w": "答语 in October 是时间，用 When 提问。","k": "问节日日期两种问法：When is the festival? / What date is it?","q": "— ______ is the Double Ninth Festival?\n— It's in October this year.","o": ["What","When","Where","Who"],"a": 1},{"id": "u4-06","u": "u4","lv": 2,"tag": "phrase_fill","p": "show love for sb","w": "“对……表达爱”固定搭配 show one's love for sb，介词用 for。","k": "show sth for sb：show our love for our grandparents。show sb sth 是“给某人看某物”，两个结构别混。","q": "We should show our love ______ our grandparents.","o": ["to","for","of","at"],"a": 1},{"id": "u4-07","u": "u4","lv": 1,"tag": "phrase_fill","p": "wish sb sth","w": "wish sb a long life 祝某人长寿，life 用单数。","k": "wish sb + 名词：wish you a happy birthday / wish you good luck。life 在这里抽象，不加 s。","q": "We wish our grandparents a long ______ .","o": ["life","lives","living","live"],"a": 0},{"id": "u4-08","u": "u4","lv": 1,"tag": "past_form","p": "blow 的过去式","w": "after we sang 说明是过去，blow 用过去式 blew。","k": "blow–blew–blown；blow out the candles 吹蜡烛。","q": "Grandma ______ out the candles after we sang the song.","o": ["blow","blew","blows","blowing"],"a": 1},{"id": "u4-09","u": "u4","lv": 1,"tag": "there_be","p": "there be 复数 + 过去","w": "many kids 是复数，last night 是过去，用 There were。","k": "There were many kids. / There was a big cake. 看 be 后面第一个名词的单复数。","q": "There ______ many kids at the party last night.","o": ["was","were","is","are"],"a": 1},{"id": "u4-10","u": "u4","lv": 1,"tag": "past_ask","p": "did 提问","w": "last weekend 是过去时间，实义动词 do 的疑问句要借助 did，后面用原形。","k": "What did you do…? 答语用过去式：I helped them tidy their home.","q": "— What ______ you do for your grandparents last weekend?\n— I helped them tidy their home.","o": ["do","did","does","are"],"a": 1},{"id": "u4-11","u": "u4","lv": 2,"tag": "verb_pattern","p": "be good at + doing","w": "at 是介词，后面动词要加 -ing。","k": "be good at doing sth 擅长做某事。同类介词后加 doing：be interested in, be afraid of, thanks for, instead of。","q": "My grandma is good at ______ Chinese chess.","o": ["play","plays","playing","played"],"a": 2},{"id": "u4-12","u": "u4","lv": 1,"tag": "plural","p": "take a family photo","w": "a 后面接单数，photo 直接加 s 变复数（不是 photoes）。","k": "photo → photos（例外，只加 s）；potato/tomato/hero 才加 es。","q": "Let's take a family ______ in front of the house.","o": ["photo","photos","photoes","photoing"],"a": 0},{"id": "u4-13","u": "u4","lv": 2,"tag": "ordinal","p": "序数词 ninth","w": "September 是第九个月，用序数词 ninth，前面加 the。","k": "月份与序数词：March 3rd, July 7th, August 8th, November 11th, April 4th。","q": "September is the ______ (nine) month of the year.","o": [],"a": 0,"ans": "ninth","type": "fill"},{"id": "u4-14","u": "u4","lv": 1,"tag": "past_form","p": "规则动词过去式","w": "last Sunday 是过去时间，visit 直接加 -ed。","k": "visit→visited（重音在第一音节，不双写 t）。对比：stop→stopped 才双写。","q": "We ______ (visit) our grandparents last Sunday.","o": [],"a": 0,"ans": "visited","type": "fill"},{"id": "u4-15","u": "u4","lv": 1,"tag": "past_form","p": "give 的过去式","w": "on my last birthday 指过去，give 用过去式 gave。","k": "give–gave–given；give sb sth = give sth to sb。","q": "Grandma ______ (give) me a gift on my last birthday.","o": [],"a": 0,"ans": "gave","type": "fill"},{"id": "u5-01","u": "u5","lv": 1,"tag": "prep_time","p": "What's your plan for…?","w": "plan for + 时间/事情，介词固定用 for。","k": "What's your plan for the weekend? 回答 I will… / I'm going to…。同类：make a plan for the trip。","q": "— What's your plan ______ Saturday?\n— I'll go plogging with my friends.","o": ["of","for","to","at"],"a": 1},{"id": "u5-02","u": "u5","lv": 1,"tag": "will_future","p": "will + 动词原形","w": "will 后面永远跟动词原形，表示将要发生。","k": "一般将来时：will + do。I will pick up the banana skin. 否定 won't + do。","q": "I ______ pick up the banana skin and put it into the bin.","o": ["will","am","did","was"],"a": 0},{"id": "u5-03","u": "u5","lv": 1,"tag": "will_future","p": "tomorrow 提示将来时","w": "tomorrow 是将来时间标志，用 will meet。","k": "将来时间标志：tomorrow, next week, this Sunday, in two days, soon。看到就用 will + 原形。","q": "We ______ meet at the school gate at 8:00 tomorrow.","o": ["will","was","did","are"],"a": 0},{"id": "u5-04","u": "u5","lv": 1,"tag": "will_future","p": "Will you…? 的答语","w": "Will 提问用 will/won't 回答，不能用 do。","k": "Will you…? — Yes, I will. / No, I won't. 这组问答与 Did you…? — Yes, I did. 要分开记。","q": "— ______ you take part in the clean-up?\n— Yes, I will.","o": ["Do","Did","Will","Are"],"a": 2},{"id": "u5-05","u": "u5","lv": 2,"tag": "make_adj","p": "make + 宾语 + 形容词","w": "make 后面接形容词作宾语补足语，dirty 是形容词，不能加 -ly。","k": "make sb/sth + adj.：make the street dirty 把街道弄脏；keep us healthy 让我们健康。形容词不变副词。","q": "Rubbish can make the street ______ .","o": ["dirt","dirty","dirtily","dirties"],"a": 1},{"id": "u5-06","u": "u5","lv": 2,"tag": "make_adj","p": "keep + 宾语 + 形容词","w": "keep us + 形容词，healthy 作宾补。","k": "keep + 宾语 + adj.：keep us healthy 保持我们健康；keep the city clean 保持城市清洁。","q": "Running every day can keep us ______ .","o": ["health","healthy","healthily","healths"],"a": 1},{"id": "u5-07","u": "u5","lv": 1,"tag": "imperative","p": "祈使句用动词原形","w": "表示请求或命令的祈使句以动词原形开头，不加 to。","k": "祈使句：Pick up the rubbish. 否定：Don't drop rubbish. 常与 please 连用。","q": "Please ______ up the rubbish and put it into the bin.","o": ["pick","picked","picking","to pick"],"a": 0},{"id": "u5-08","u": "u5","lv": 1,"tag": "past_form","p": "fall 的过去式","w": "yesterday 是过去时间，fall 的过去式是 fell。","k": "fall–fell–fallen；fall down 摔倒。别和 feel–felt 混。","q": "The old man ______ down on the wet floor yesterday.","o": ["fall","fell","falls","falling"],"a": 1},{"id": "u5-09","u": "u5","lv": 1,"tag": "phrase_fill","p": "put … in order","w": "“把……摆放整齐”固定搭配 put sth in order，介词用 in。","k": "in order 整齐、有秩序；out of order 出故障。put the books in order 把书摆整齐。","q": "We should put the books ______ order before we leave.","o": ["in","on","at","of"],"a": 0},{"id": "u5-10","u": "u5","lv": 1,"tag": "imperative","p": "Let's + 动词原形","w": "Let's 后面接动词原形，表示建议一起做某事。","k": "Let's start a cleaning group. = 我们成立一个清洁小组吧。回答 OK. / Good idea. / Let's go.","q": "Let's ______ a cleaning group in our class.","o": ["start","starts","started","starting"],"a": 0},{"id": "u5-11","u": "u5","lv": 2,"tag": "wh_word","p": "How often 问频率","w": "答语 Every Sunday 表示频率，用 How often 提问。","k": "How often 多久一次（频率）；How long 多长时间；How many 多少（可数）；How much 多少（不可数）。","q": "— ______ do you go plogging?\n— Every Sunday.","o": ["How long","How often","How many","How much"],"a": 1},{"id": "u5-12","u": "u5","lv": 2,"tag": "sva","p": "rubbish 不可数","w": "rubbish 是不可数名词，There be 用 is。","k": "不可数名词：rubbish, litter, waste, plastic, water, paper。量词用 a piece of rubbish。","q": "There ______ some rubbish on the ground. Let's pick it up.","o": ["is","are","have","has"],"a": 0},{"id": "u5-13","u": "u5","lv": 2,"tag": "continuous","p": "Look! 提示现在进行时","w": "Look! 说明动作正在发生，用 are sweeping。","k": "现在进行时 be + doing；主语 the boys 是复数用 are。sweep → sweeping 直接加 ing。","q": "Look! The boys ______ (sweep) the ground over there.","o": [],"a": 0,"ans": "are sweeping","type": "fill"},{"id": "u5-14","u": "u5","lv": 1,"tag": "past_form","p": "last Saturday 提示过去时","w": "last Saturday 是过去时间，clean 加 -ed。","k": "规则动词 +ed：clean→cleaned；注意 stop→stopped 要双写。","q": "We ______ (clean) the park last Saturday.","o": [],"a": 0,"ans": "cleaned","type": "fill"},{"id": "u5-15","u": "u5","lv": 1,"tag": "plural","p": "different + 复数","w": "different 后面接可数名词复数，group → groups。","k": "in different groups 分成不同小组；two groups 两组。","q": "The students are in different ______ (group).","o": [],"a": 0,"ans": "groups","type": "fill"},{"id": "u6-01","u": "u6","lv": 1,"tag": "will_future","p": "Will you…? 肯定回答","w": "Will 提问用 will 回答：Yes, I will.","k": "Will you take part? — Yes, I will. / No, I won't. won't = will not。","q": "— Will you take part in Earth Hour?\n— Yes, I ______ .","o": ["do","will","am","did"],"a": 1},{"id": "u6-02","u": "u6","lv": 1,"tag": "will_future","p": "won't 否定回答","w": "Will 问句的否定简答是 No, I won't.","k": "won't 是 will not 的缩写，读音 /wəʊnt/。回答 Will you…? 时不能说 No, I don't.。","q": "— Will you use a plastic bag?\n— No, I ______ . I'll use a cloth bag.","o": ["don't","won't","didn't","am not"],"a": 1},{"id": "u6-03","u": "u6","lv": 1,"tag": "phrase_fill","p": "turn off 关掉","w": "“关灯/关水龙头”用 turn off，意思是关闭。","k": "turn off 关掉（电器、水龙头）；turn on 打开；turn up 调大；turn down 调小。","q": "We should turn ______ the lights when we leave the room.","o": ["on","off","up","down"],"a": 1},{"id": "u6-04","u": "u6","lv": 1,"tag": "will_future","p": "will 的特殊疑问句","w": "问“将要画什么”用 What will you draw?，will 后面动词用原形。","k": "疑问词 + will + 主语 + 动词原形：What will you draw? / Where will you go?","q": "— What ______ you draw for the poster?\n— A green tree and a clean river.","o": ["do","will","did","are"],"a": 1},{"id": "u6-05","u": "u6","lv": 2,"tag": "word_family","p": "both 两边都","w": "“纸的两面都用”用 both sides，both 表示两者都。","k": "both + 复数名词：both sides, both hands；each 强调每一个（+单数）；all 指三者以上。","q": "We can use ______ sides of the paper to save trees.","o": ["all","both","every","each"],"a": 1},{"id": "u6-06","u": "u6","lv": 1,"tag": "sva","p": "water 不可数","w": "water 是不可数名词，不加 s，也不能用 a。","k": "不可数名词：water, electricity, energy, paper, food, rubbish。说“一些水”用 some water。","q": "Don't waste ______ . Turn off the tap after washing your hands.","o": ["water","waters","a water","watering"],"a": 0},{"id": "u6-07","u": "u6","lv": 1,"tag": "plural","p": "tooth 的复数","w": "刷牙刷的是多颗牙，tooth 的复数是 teeth。","k": "不规则复数：tooth→teeth, foot→feet, mouse→mice, child→children, man→men。","q": "We should brush our ______ twice a day.","o": ["tooth","tooths","teeth","teeths"],"a": 2},{"id": "u6-08","u": "u6","lv": 2,"tag": "gerund_subject","p": "动名词作主语","w": "句子缺主语，用动名词 Reusing 作主语，谓语用单数。","k": "动名词作主语：Reusing old bottles is good. 谓语一律用单数 is。同类：Saving water is important.","q": "______ old bottles is a good way to protect the Earth.","o": ["Reuse","Reusing","Reused","To reusing"],"a": 1},{"id": "u6-09","u": "u6","lv": 1,"tag": "will_future","p": "will + 原形","w": "tomorrow 表将来，will 后面用动词原形 walk。","k": "will 后面不加 s、不加 ed、不加 ing。I will walk / He will walk。","q": "I will ______ to school tomorrow to save energy.","o": ["walk","walks","walked","walking"],"a": 0},{"id": "u6-10","u": "u6","lv": 1,"tag": "prep_time","p": "具体日期用 on","w": "April 22nd 是具体某一天，用 on。","k": "on April 22nd = on the 22nd of April。只有月份（in April）才用 in。","q": "Earth Day is ______ April 22nd.","o": ["in","on","at","for"],"a": 1},{"id": "u6-11","u": "u6","lv": 1,"tag": "phrase_fill","p": "eat up 吃光","w": "“把食物吃光”用 eat up，up 表示“完全地”。","k": "eat up 吃光；use up 用完；clean up 打扫干净。动词 + up 常表示“彻底”。","q": "We should eat ______ all the food on the plate and not waste it.","o": ["up","off","out","in"],"a": 0},{"id": "u6-12","u": "u6","lv": 1,"tag": "wh_word","p": "When 问时间","w": "答语 Next Friday 是时间，用 When 提问。","k": "When will you…? 回答 In two days. / Next Friday. / Tomorrow.","q": "— ______ will you join us?\n— Next Friday.","o": ["What","When","Why","How"],"a": 1},{"id": "u6-13","u": "u6","lv": 2,"tag": "word_family","p": "electric → electricity","w": "save 后面要名词，electric 的名词是 electricity（电）。","k": "electric 电的（形容词）→ electricity 电（名词，不可数）→ electrical 电气的。save electricity 省电。","q": "We can save ______ (electric) by turning off the lights.","o": [],"a": 0,"ans": "electricity","type": "fill"},{"id": "u6-14","u": "u6","lv": 3,"tag": "gerund_subject","p": "动名词作主语","w": "句子开头缺主语，“用布袋”这件事作主语，use 要变 Using，首字母大写。","k": "Using a cloth bag is good for the Earth. 动名词作主语时谓语用单数；若用不定式 To use 也可以，但句首更常用动名词。","q": "______ (use) a cloth bag is good for the Earth.","o": [],"a": 0,"ans": "Using","type": "fill"},{"id": "u6-15","u": "u6","lv": 1,"tag": "past_form","p": "last week 提示过去时","w": "last week 是过去时间，make 用过去式 made。","k": "make–made–made；make a poster 做海报。","q": "The students ______ (make) a poster about going green last week.","o": [],"a": 0,"ans": "made","type": "fill"},{"id": "u7-01","u": "u7","lv": 2,"tag": "exclamation","p": "What + a/an + 形容词 + 名词!","w": "感叹句修饰名词短语用 What，picture 可数单数要加 a。","k": "What a beautiful picture! = How beautiful the picture is! 两种写法互换是常考题。","q": "______ a beautiful picture! Did you draw it?","o": ["What","How","What an","How a"],"a": 0},{"id": "u7-02","u": "u7","lv": 2,"tag": "exclamation","p": "How + 形容词!","w": "wonderful 是形容词，感叹形容词用 How，后面不加 a。","k": "How + adj./adv. + 主语 + 谓语!：How wonderful the show is! 若接名词短语才用 What。","q": "______ wonderful the show is!","o": ["What","How","What a","How a"],"a": 1},{"id": "u7-03","u": "u7","lv": 1,"tag": "past_form","p": "What happened?","w": "问“发生了什么”，happen 是不及物动词，用过去式 happened。","k": "What happened (to you)? 不能说 What did you happen? happen 没有宾语，也没有被动。","q": "— What ______ ?\n— An old bottle fell off the truck.","o": ["happen","happened","happens","happening"],"a": 1},{"id": "u7-04","u": "u7","lv": 1,"tag": "turn_into","p": "turn A into B","w": "“把旧瓶子变成花瓶”用 turn … into …。","k": "turn A into B 把 A 变成 B；同义：change A into B / make B out of A。","q": "We can turn an old bottle ______ a vase for the flowers.","o": ["in","into","on","out"],"a": 1},{"id": "u7-05","u": "u7","lv": 2,"tag": "turn_into","p": "make B out of A","w": "“用旧衣服做成包”，成品在前、材料在后，用 make … out of …。","k": "make B out of A = 用 A 做成 B；turn A into B = 把 A 变成 B。两个方向相反，别写反。","q": "My mum made a bag ______ old clothes.","o": ["into","out of","from","with"],"a": 1},{"id": "u7-06","u": "u7","lv": 1,"tag": "phrase_fill","p": "throw away 扔掉","w": "“扔掉”固定搭配 throw away，代词要放中间：throw them away。","k": "throw away 扔掉；throw … into 扔进；throw at 朝……扔。代词作宾语必须放中间：throw it away。","q": "Don't throw ______ your old toys. They can be reused.","o": ["away","off","up","out of"],"a": 0},{"id": "u7-07","u": "u7","lv": 1,"tag": "past_form","p": "sort 的过去式","w": "yesterday 是过去时间，sort 加 -ed。","k": "sort the rubbish 给垃圾分类；put … into different groups 分组。","q": "The old man ______ the rubbish into different groups yesterday.","o": ["sort","sorts","sorted","sorting"],"a": 2},{"id": "u7-08","u": "u7","lv": 1,"tag": "past_form","p": "go 的过去式","w": "and 后面的 went 说明是过去，第一个 go 也要用 went。","k": "go–went–gone；go to sleep 去睡觉（这里指进入机器被处理）。","q": "The bottle ______ into a machine and went to sleep.","o": ["go","goes","went","going"],"a": 2},{"id": "u7-09","u": "u7","lv": 2,"tag": "exclamation","p": "What a + 形容词 + 名词!","w": "boy 是可数名词单数，感叹名词短语用 What a。","k": "What a clever boy (he is)! = How clever the boy is! 感叹句两种句式互换必考。","q": "______ clever boy he is! He made a robot out of old boxes.","o": ["What a","How","What","How a"],"a": 0},{"id": "u7-10","u": "u7","lv": 2,"tag": "passive","p": "情态动词 + be + 过去分词","w": "纸“被回收”，用被动语态 can be recycled。","k": "can be + 过去分词：Paper can be recycled. / Rubbish can be reused. 主语是“被处理”的东西时用被动。","q": "Paper can be ______ to make new things.","o": ["recycle","recycled","recycling","recycles"],"a": 1},{"id": "u7-11","u": "u7","lv": 1,"tag": "phrase_fill","p": "make friends with","w": "“和……交朋友”固定搭配 make friends with sb。","k": "make friends with sb 与某人交朋友；friends 必须用复数。","q": "We should make friends ______ the Earth and protect it.","o": ["to","with","for","of"],"a": 1},{"id": "u7-12","u": "u7","lv": 2,"tag": "wh_word","p": "What do we do with…?","w": "问“怎么处理旧衣服”，用 What do we do with…? 结构。","k": "What do you do with sth? 你怎么处理某物？注意 with 不能省，也不能换成 to。","q": "— ______ do we do with old clothes?\n— We can make toys with them.","o": ["What","How","Why","When"],"a": 0},{"id": "u7-13","u": "u7","lv": 1,"tag": "word_family","p": "wonder → wonderful","w": "修饰名词 journey 要用形容词 wonderful。","k": "wonder 惊奇（名词/动词）→ wonderful 精彩的（形容词）→ wonderfully（副词）。","q": "This is a ______ (wonder) journey for old things.","o": [],"a": 0,"ans": "wonderful","type": "fill"},{"id": "u7-14","u": "u7","lv": 2,"tag": "passive","p": "be + 过去分词","w": "旧物“被再利用”，用被动语态 be reused。","k": "be reused 被再利用；reuse 直接加 d。被动语态结构：be + 过去分词。","q": "Old things can be ______ (reuse) in many ways.","o": [],"a": 0,"ans": "reused","type": "fill"},{"id": "u7-15","u": "u7","lv": 1,"tag": "past_form","p": "write 的过去式","w": "last week 是过去时间，write 用过去式 wrote。","k": "write–wrote–written；write a report 写报告。","q": "He ______ (write) a report about recycling last week.","o": [],"a": 0,"ans": "wrote","type": "fill"},{"id": "u8-01","u": "u8","lv": 2,"tag": "like_what","p": "What be sth like?","w": "问“生活是什么样子”用 What is/was … like?，like 不能换成 how。","k": "What was your life like in the past? = 过去你的生活是什么样的？答语 It was hard/simple. 不能说 How was your life like。","q": "— ______ was your life like in the past?\n— It was hard, but we were happy.","o": ["What","How","Where","Who"],"a": 0},{"id": "u8-02","u": "u8","lv": 1,"tag": "phrase_fill","p": "What's wrong with…?","w": "“某物怎么了”固定搭配 What's wrong with sth?，介词用 with。","k": "What's wrong with the robot? = 机器人怎么了？同义：What's the matter with…?","q": "— What's wrong ______ the robot?\n— It can't move.","o": ["to","with","for","of"],"a": 1},{"id": "u8-03","u": "u8","lv": 2,"tag": "spend_on","p": "spend … on sth","w": "spend 时间/金钱在某事上用 on；then 表示过去，用 spent。","k": "spend time/money on sth；spend time (in) doing sth。主语是人，不能用 It spends me…。","q": "People ______ a lot of time on the road then.","o": ["spend","spent","spends","spending"],"a": 1},{"id": "u8-04","u": "u8","lv": 1,"tag": "past_form","p": "In the past 提示过去时","w": "In the past 是过去时间，write 用过去式 wrote。","k": "In the past, people wrote letters. Now they send emails. 过去段用过去时，现在段用现在时。","q": "In the past, people ______ letters to each other.","o": ["write","wrote","writes","writing"],"a": 1},{"id": "u8-05","u": "u8","lv": 1,"tag": "word_family","p": "meet → meeting","w": "an 后面接单数名词，meeting 是“会议”。","k": "have an online meeting 开线上会议；have a meeting 开会。meet 是动词，meeting 是名词。","q": "Now we can have an online ______ on the computer.","o": ["meet","meeting","meetings","met"],"a": 1},{"id": "u8-06","u": "u8","lv": 1,"tag": "past_form","p": "thirty years ago 提示过去时","w": "thirty years ago 是过去时间，work 加 -ed。","k": "ago 前面的时间段 + 过去时：two days ago, ten years ago。","q": "My grandpa ______ in an office thirty years ago.","o": ["work","works","worked","working"],"a": 2},{"id": "u8-07","u": "u8","lv": 2,"tag": "wh_word","p": "How 问方式","w": "答语 On my smartphone 讲的是支付方式，用 How 提问。","k": "How do you pay? — In cash. / On my smartphone. / By WeChat Pay.","q": "— ______ do you pay now?\n— On my smartphone.","o": ["What","How","Why","Where"],"a": 1},{"id": "u8-08","u": "u8","lv": 1,"tag": "there_be","p": "There be 的过去式","w": "then 指过去，Internet 不可数，用 There was。","k": "There was no Internet then. = 那时没有互联网。no + 名词 = not any + 名词。","q": "There ______ no Internet in the village then.","o": ["is","was","were","are"],"a": 1},{"id": "u8-09","u": "u8","lv": 1,"tag": "sva","p": "一般现在时第三人称单数","w": "描述现在的事实，主语 the train 是单数，travel 加 s。","k": "第三人称单数 +s：travel→travels（不是 traveles）。high-speed train 高铁。","q": "The high-speed train ______ very fast.","o": ["travel","travels","travelling","travelled"],"a": 1},{"id": "u8-10","u": "u8","lv": 1,"tag": "sva","p": "these days 提示现在时","w": "these days 表示现在，people 是复数，用 work 原形。","k": "people 本身就是复数，谓语用 are/work，不加 s。","q": "These days many people ______ at home.","o": ["work","works","worked","working"],"a": 0},{"id": "u8-11","u": "u8","lv": 1,"tag": "word_family","p": "give sb a surprise","w": "a 后面接单数名词，surprise 在这里是可数名词“惊喜”。","k": "give sb a surprise 给某人一个惊喜；surprised 感到惊讶的（人）；surprising 令人惊讶的（物）。","q": "The robot gives me a ______ every morning.","o": ["surprise","surprises","surprising","surprised"],"a": 0},{"id": "u8-12","u": "u8","lv": 2,"tag": "comparative","p": "比较级 more modern","w": "modern 是多音节形容词，比较级用 more modern，than 提示比较级。","k": "比较级：单音节 +er（tall→taller）；多音节加 more（more modern, more beautiful）；不规则 good→better。","q": "My hometown is ______ than before. There are tall buildings everywhere.","o": ["modern","moderner","more modern","most modern"],"a": 2},{"id": "u8-13","u": "u8","lv": 1,"tag": "there_be","p": "there be 复数","w": "many changes 是复数，用 There are。","k": "There are many changes in my life. 变化用复数 changes。","q": "There ______ (be) many changes in my life.","o": [],"a": 0,"ans": "are","type": "fill"},{"id": "u8-14","u": "u8","lv": 2,"tag": "past_neg","p": "过去时否定","w": "ten years ago 是过去，否定用 didn't have，have 保持原形。","k": "didn't have = 那时没有；didn't has 是典型错误。","q": "My grandma ______ (not have) a smartphone ten years ago.","o": [],"a": 0,"ans": "didn't have","type": "fill"},{"id": "u8-15","u": "u8","lv": 1,"tag": "verb_pattern","p": "can + 动词原形","w": "情态动词 can 后面接动词原形 compare。","k": "can + do：can compare, can swim。compare A with B 把 A 和 B 比较。","q": "We can ______ (compare) life now with life in the past.","o": [],"a": 0,"ans": "compare","type": "fill"},{"id": "mix-01","u": "mix","lv": 1,"tag": "past_ask","p": "did 提问 + 时间","w": "last Sunday 是过去时间，实义动词 go 的疑问句用 did + 原形。","k": "疑问词 + did + 主语 + 原形：Where did you go? 注意 go 不能写成 went。","q": "— Where ______ you go last Sunday?\n— To the park with my family.","o": ["do","did","were","are"],"a": 1},{"id": "mix-02","u": "mix","lv": 1,"tag": "continuous","p": "Look! 提示现在进行时","w": "Look! 说明动作此刻正在发生，用 are playing。","k": "现在进行时 be + doing；看到 Look! / Listen! / now / at the moment 先想进行时。","q": "Look! The children ______ football on the playground.","o": ["play","plays","are playing","played"],"a": 2},{"id": "mix-03","u": "mix","lv": 1,"tag": "will_future","p": "tomorrow 提示将来时","w": "tomorrow 是将来时间，用 will + 原形。","k": "一般将来时 will + do；否定 won't + do。","q": "She ______ to the museum tomorrow.","o": ["goes","went","will go","going"],"a": 2},{"id": "mix-04","u": "mix","lv": 2,"tag": "there_be","p": "there be 就近原则","w": "be 后面紧跟 a pen（单数），所以用 is，与后面的 two books 无关。","k": "There is a pen and two books. 就近原则：只看离 be 最近的那个名词。","q": "There ______ a pen and two books on the desk.","o": ["is","are","have","has"],"a": 0},{"id": "mix-05","u": "mix","lv": 2,"tag": "sva","p": "不定代词作主语","w": "everyone 作主语时谓语用单数 is。","k": "everyone, someone, nobody, each 作主语都用单数谓语。","q": "Everyone ______ here now. Let's begin our class.","o": ["are","is","were","be"],"a": 1},{"id": "mix-06","u": "mix","lv": 2,"tag": "verb_pattern","p": "It is + adj. + to do","w": "It 是形式主语，真正主语是 to protect the Earth。","k": "It is important/necessary/easy/hard + to do sth。","q": "It is important ______ the Earth.","o": ["protect","to protect","protecting","protected"],"a": 1},{"id": "mix-07","u": "mix","lv": 1,"tag": "wh_word","p": "When 问时间点","w": "答语 Half an hour ago 是一个时间点，用 When 提问；How long 问的是时长。","k": "When 何时（时间点）；How long 多久（时长）；How soon 多久以后（将来）。","q": "— ______ did you finish your homework?\n— Half an hour ago.","o": ["When","What","How long","How often"],"a": 0},{"id": "mix-08","u": "mix","lv": 3,"tag": "verb_pattern","p": "介词 + doing 与 can + 原形","w": "at 是介词，后面用 singing；can 后面用动词原形 dance。","k": "be good at doing；can + do。两套规则在同一句里最容易混。","q": "I'm good at ______ , but I can't ______ well.","o": ["singing; dance","sing; dancing","singing; dancing","sing; dance"],"a": 0},{"id": "mix-09","u": "mix","lv": 1,"tag": "imperative","p": "祈使句否定","w": "祈使句的否定用 Don't + 动词原形，be 用原形。","k": "Don't be late. / Don't be afraid. 形容词前一律用 be 原形。","q": "Don't ______ late for school again.","o": ["be","is","are","being"],"a": 0},{"id": "mix-10","u": "mix","lv": 1,"tag": "verb_pattern","p": "should + 动词原形","w": "should 后面接动词原形，不加 s 也不加 ed。","k": "情态动词三兄弟 should/can/must 后面一律原形。","q": "We should ______ water and paper.","o": ["save","saves","saved","saving"],"a": 0},{"id": "mix-11","u": "mix","lv": 2,"tag": "exclamation","p": "What + 不可数名词","w": "weather 是不可数名词，感叹名词短语用 What，不加 a。","k": "What nice weather! / What a nice day! 天气不可数不加 a，day 可数要加 a。","q": "______ nice weather! Let's go to the park.","o": ["What","How","What a","How a"],"a": 0},{"id": "mix-12","u": "mix","lv": 1,"tag": "past_neg","p": "didn't + 原形","w": "didn't 后面必须用动词原形 do。","k": "didn't did / didn't does 都是常见错法，didn't 后一律原形。","q": "He didn't ______ his homework yesterday.","o": ["do","did","does","doing"],"a": 0},{"id": "cl-01","u": "mix","lv": 2,"tag": "verb_pattern","ctx": "C1","p": "不定式表目的","w": "去公园的目的是捡垃圾，用 to pick up。","k": "to do 表目的：We went there to pick up rubbish.","q": "第 1 空：________","o": ["pick","picked","picking","picks"],"a": 0},{"id": "cl-02","u": "mix","lv": 1,"tag": "verb_pattern","ctx": "C1","p": "tell sb to do sth","w": "tell sb to do sth 后接不定式，用原形 meet。","k": "tell/ask/want sb to do sth，不能接 doing。","q": "第 2 空：________","o": ["meet","met","meeting","meets"],"a": 0},{"id": "cl-03","u": "mix","lv": 2,"tag": "prep_time","ctx": "C1","p": "take sth with sb","w": "“随身带”用 take … with us。","k": "take sth with sb 随身携带；bring sth to sb 带给某人。","q": "第 3 空：________","o": ["to","with","for","of"],"a": 1},{"id": "cl-04","u": "mix","lv": 1,"tag": "phrase_fill","ctx": "C1","p": "pick up","w": "pick up 捡起，代词放中间：picked it up。","k": "动副短语：pick it up / throw them away / turn it off。","q": "第 4 空：________","o": ["up","on","in","out"],"a": 0},{"id": "cl-05","u": "mix","lv": 1,"tag": "phrase_fill","ctx": "C1","p": "at the same time","w": "“同时”固定搭配 at the same time。","k": "at the same time 同时；on time 准时；in time 及时。","q": "第 5 空：________","o": ["in","at","on","for"],"a": 1},{"id": "cl-06","u": "mix","lv": 2,"tag": "conjunction","ctx": "C1","p": "转折连词 but","w": "“很累，但能让公园变美”是转折关系，用 but。","k": "but 转折；so 结果；because 原因。because 不能与 so 连用。","q": "第 6 空：________","o": ["and","so","but","because"],"a": 2},{"id": "cl-07","u": "mix","lv": 2,"tag": "comparative","ctx": "C1","p": "much + 比较级","w": "much 修饰比较级，clean 的比较级是 cleaner。","k": "much/a lot/even + 比较级：much cleaner, much better。","q": "第 7 空：________","o": ["clean","cleaner","cleanest","dirty"],"a": 1},{"id": "cl-08","u": "mix","lv": 1,"tag": "phrase_fill","ctx": "C1","p": "do a great job","w": "“干得漂亮”固定搭配 do a great job。","k": "do a good/great job 干得好；work 是不可数名词，不能说 a great work。","q": "第 8 空：________","o": ["job","work","thing","plan"],"a": 0},{"id": "cl-09","u": "mix","lv": 2,"tag": "sva","ctx": "C1","p": "条件句用一般现在时","w": "if 引导的条件句，主句用将来时，从句用一般现在时，everyone 用单数 does。","k": "主将从现：If everyone does a small thing, our city will be clean. 从句不用 will。","q": "第 9 空：________","o": ["do","does","did","doing"],"a": 1},{"id": "cl-10","u": "mix","lv": 1,"tag": "word_family","ctx": "C1","p": "上下文推断","w": "后文赞同老师的说法，所以是“她是对的”，选 right。","k": "完形最后一句常考作者态度，注意与前文的逻辑是否一致。","q": "第 10 空：________","o": ["right","wrong","angry","afraid"],"a": 0},{"id": "rd-01","u": "mix","lv": 2,"tag": "reading","ctx": "R1","p": "阅读细节题","w": "原文 When she was young, she loved reading and asking questions。","k": "细节题先定位人名/时间，再回原文找原句，不要凭印象选。","q": "What did Tu Youyou love when she was young?","o": ["Playing football.","Reading and asking questions.","Singing songs.","Drawing pictures."],"a": 1},{"id": "rd-02","u": "mix","lv": 2,"tag": "reading","ctx": "R1","p": "阅读细节题","w": "原文 In 1969, Tu Youyou began to work on a new medicine。","k": "时间题把选项里的年份逐一回原文比对，最容易被干扰项骗。","q": "When did she begin to work on the new medicine?","o": ["In 1930.","In 1969.","In 1972.","In 2015."],"a": 1},{"id": "rd-03","u": "mix","lv": 2,"tag": "reading","ctx": "R1","p": "阅读细节题","w": "原文 found a plant called qinghao。","k": "called 后面就是名称，看到 called 就知道答案在附近。","q": "What plant did she find in old Chinese books?","o": ["Qinghao.","Bamboo.","Rice.","Silk."],"a": 0},{"id": "rd-04","u": "mix","lv": 2,"tag": "reading","ctx": "R1","p": "阅读推断题","w": "2015 年她获得诺贝尔奖，原文 In 2015, Tu Youyou won the Nobel Prize。","k": "问“为什么某年重要”，回原文找该年份所在的句子。","q": "Why was 2015 important for Tu Youyou?","o": ["She was born.","She began her work.","She won the Nobel Prize.","She left China."],"a": 2},{"id": "rd-05","u": "mix","lv": 3,"tag": "reading","ctx": "R1","p": "主旨/推断题","w": "结尾她说 Science is never easy. You must keep trying，说明要永不放弃。","k": "主旨题看开头和结尾；选项若是原文某句的细节，通常不是主旨。","q": "What can we learn from Tu Youyou?","o": ["Science is always easy.","We should never give up.","Old books are useless.","Only famous people can succeed."],"a": 1},{"id": "init-all","u": "mix","lv": 2,"tag": "cloze_init","ctx": "INIT1","type": "multi","p": "首字母填空（时态 + 词形）","w": "先通读定时间线：In the past 那段用过去时，Now 那段用现在时，最后一句 has changed 是现在完成时（只要求认读）。","k": "首字母题按三步走：① 看空前空后定词性；② 看时间定形式；③ 别忘第三人称单数和复数。","q": "根据首字母提示，填入合适的单词，使短文完整。","blanks": [{"n": "1","answer": "changed","why": "has + 过去分词，change→changed"},{"n": "2","answer": "wrote","why": "In the past 用过去时，write→wrote"},{"n": "3","answer": "sends","why": "Now 用现在时，he 后用 sends"},{"n": "4","answer": "meeting","why": "an online meeting 线上会议"},{"n": "5","answer": "used","why": "used to walk 过去常常步行"},{"n": "6","answer": "shops","why": "she shops online 她网上购物"},{"n": "7","answer": "smartphone","why": "on her smartphone 用她的手机"},{"n": "8","answer": "convenient","why": "more convenient 更方便"}]}];
+
+/* ===== 工具 ===== */
+const $ = s => document.querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const L = i => 'ABCD'[i];
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[rnd(a.length)];
+const norm = s => String(s == null ? '' : s).toLowerCase().trim()
+  .replace(/[\u2018\u2019]/g, "'").replace(/[，,；;、\/]/g, ';').replace(/\s*;\s*/g, ';')
+  .replace(/[.!?。！？]+$/g, '').replace(/\s+/g, ' ').replace(/^(a|an|the)\s+/, '');
+const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+const fmtDate = t => { const d = new Date(t); return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate(); };
+const b64u = bytes => btoa(String.fromCharCode.apply(null, bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const ub64u = str => { const s = atob(str.replace(/-/g, '+').replace(/_/g, '/')); const out = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); return out; };
+
+/* ===== 账号（本地，密码 PBKDF2 加盐） ===== */
+const ACC = (() => {
+  const UK = 'yl6a.users', SK = 'yl6a.sess';
+  const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+  let users = read(UK) || {};
+
+  function weakHash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return 'w' + (h >>> 0).toString(36); }
+
+  async function hash(pw, salt) {
+    try {
+      if (window.crypto && crypto.subtle && !window.__NO_CRYPTO) {
+        const enc = new TextEncoder();
+        const key = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits']);
+        const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 60000, hash: 'SHA-256' }, key, 256);
+        return b64u(new Uint8Array(bits));
+      }
+    } catch (e) { }
+    let out = '';
+    for (let i = 0; i < 200; i++) out = weakHash(out + pw + salt + i);
+    return out;
+  }
+  const save = () => write(UK, users);
+
+  return {
+    list: () => Object.keys(users).map(u => ({ u, name: users[u].name, role: users[u].role, cls: users[u].cls })),
+    has: u => !!users[u.toLowerCase()],
+    current() { const s = read(SK); return s && users[s.u] ? { u: s.u, name: users[s.u].name, role: users[s.u].role, cls: users[s.u].cls } : null; },
+    async register(u, pw, name, role, cls) {
+      u = String(u).trim().toLowerCase();
+      if (!/^[a-z0-9_]{2,16}$/.test(u)) throw new Error('账号用 2–16 位字母/数字/下划线');
+      if (String(pw).length < 4) throw new Error('密码至少 4 位');
+      if (users[u]) throw new Error('这个账号已经被注册了');
+      const salt = b64u(crypto.getRandomValues(new Uint8Array(8))).slice(0, 12);
+      users[u] = { salt, hash: await hash(pw, salt), name: name || u, role: role || 'student', cls: cls || '', created: Date.now() };
+      save(); write(SK, { u });
+      return { u, name: users[u].name, role: users[u].role, cls: users[u].cls };
+    },
+    async login(u, pw) {
+      u = String(u).trim().toLowerCase();
+      if (!users[u]) throw new Error('没有这个账号，先注册');
+      const h = await hash(pw, users[u].salt);
+      if (h !== users[u].hash) throw new Error('密码不对');
+      write(SK, { u }); return { u, name: users[u].name, role: users[u].role, cls: users[u].cls };
+    },
+    async changePw(u, oldPw, newPw) {
+      const h = await hash(oldPw, users[u].salt);
+      if (h !== users[u].hash) throw new Error('原密码不对');
+      users[u].salt = b64u(crypto.getRandomValues(new Uint8Array(8))).slice(0, 12);
+      users[u].hash = await hash(newPw, users[u].salt); save();
+    },
+    logout() { try { localStorage.removeItem(SK); } catch (e) { } },
+    mergeAccounts(objs) { let n = 0; objs.forEach(o => { if (o && o.u && !users[o.u] && o.hash) { users[o.u] = o; n++; } }); if (n) save(); return n; },
+    raw: () => users
+  };
+})();
+
+/* ===== 进度存储（按账号分库） ===== */
+const Store = (() => {
+  const empty = () => ({ log: {}, wrong: {}, daily: {}, last: null, created: Date.now() });
+  let db = empty(), key = '';
+  function open(user) {
+    key = 'yl6a.db.' + user;
+    try { db = JSON.parse(localStorage.getItem(key) || 'null') || empty(); } catch (e) { db = empty(); }
+    db.log = db.log || {}; db.wrong = db.wrong || {}; db.daily = db.daily || {};
+  }
+  const save = () => { try { localStorage.setItem(key, JSON.stringify(db)); } catch (e) { } };
+  return {
+    open, save, get: () => db,
+    reset() { db = empty(); save(); },
+    replace(d) { if (!d || !d.log) throw new Error('同步码内容不对'); db = { log: d.log, wrong: d.wrong || {}, daily: d.daily || {}, last: d.last || null, created: d.created || Date.now() }; save(); },
+    merge(d) {
+      Object.keys(d.log || {}).forEach(k => {
+        const a = db.log[k] || (db.log[k] = { n: 0, ok: 0 });
+        a.n = Math.max(a.n, d.log[k].n || 0); a.ok = Math.max(a.ok, d.log[k].ok || 0);
+        a.tag = a.tag || d.log[k].tag; a.point = a.point || d.log[k].point; a.u = a.u || d.log[k].u;
+      });
+      Object.keys(d.wrong || {}).forEach(k => {
+        if (!db.wrong[k]) db.wrong[k] = d.wrong[k];
+        else {
+          db.wrong[k].n = Math.max(db.wrong[k].n || 0, d.wrong[k].n || 0);
+          db.wrong[k].fixed = Math.max(db.wrong[k].fixed || 0, d.wrong[k].fixed || 0);
+        }
+      });
+      Object.keys(d.daily || {}).forEach(k => {
+        const a = db.daily[k] || (db.daily[k] = { n: 0, ok: 0 });
+        a.n = Math.max(a.n, d.daily[k].n || 0); a.ok = Math.max(a.ok, d.daily[k].ok || 0);
+      });
+      save();
+    }
+  };
+})();
+
+/* ===== 同步码（deflate + base64） ===== */
+async function packCode(obj) {
+  const json = JSON.stringify(obj);
+  if (window.CompressionStream && !window.__NO_COMPRESS) {
+    try {
+      const cs = new CompressionStream('deflate-raw');
+      const stream = new Blob([new TextEncoder().encode(json)]).stream().pipeThrough(cs);
+      const buf = await new Response(stream).arrayBuffer();
+      return 'YL6A1-' + b64u(new Uint8Array(buf));
+    } catch (e) { }
+  }
+  return 'YL6A0-' + b64u(new TextEncoder().encode(json));
+}
+async function unpackCode(code) {
+  const m = String(code).trim().replace(/\s+/g, '').match(/^YL6A([01])-(.+)$/);
+  if (!m) throw new Error('这不是同步码');
+  const bytes = ub64u(m[2]);
+  let json;
+  if (m[1] === '0') json = new TextDecoder().decode(bytes);
+  else {
+    const ds = new DecompressionStream('deflate-raw');
+    const stream = new Blob([bytes]).stream().pipeThrough(ds);
+    json = new TextDecoder().decode(await new Response(stream).arrayBuffer());
+  }
+  const obj = JSON.parse(json);
+  if (obj && obj.db && (obj.db.L || obj.db.W || obj.db.D)) obj.db = expandDB(obj.db);
+  return obj;
+}
+
+
+/* 同步码里只放必要的数字，p/k 等展示字段从题库回填，码会短一大截 */
+function compactDB(db) {
+  const out = { L: [], W: [], D: [], c: db.created || Date.now(), last: db.last || null, WI: {} };
+  Object.keys(db.log || {}).forEach(k => {
+    const r = db.log[k]; if (!r || !r.n) return;
+    out.L.push([k, r.n, r.ok || 0, r.tag || '']);
+  });
+  Object.keys(db.wrong || {}).forEach(k => {
+    const w = db.wrong[k]; if (!w) return;
+    out.W.push([k, w.n || 0, w.fixed || 0, w.last || 0]);
+    if (w.item) out.WI[k] = w.item;
+  });
+  Object.keys(db.daily || {}).forEach(k => { const d = db.daily[k]; if (d && d.n) out.D.push([k, d.n, d.ok || 0]); });
+  return out;
+}
+function expandDB(c) {
+  const db = { log: {}, wrong: {}, daily: {}, last: c.last || null, created: c.c || Date.now() };
+  (c.L || []).forEach(a => { db.log[a[0]] = { n: a[1], ok: a[2], tag: a[3] }; });
+  (c.W || []).forEach(a => { db.wrong[a[0]] = { n: a[1], fixed: a[2], last: a[3] }; });
+  Object.keys(c.WI || {}).forEach(k => { if (db.wrong[k]) db.wrong[k].item = c.WI[k]; });
+  (c.D || []).forEach(a => { db.daily[a[0]] = { n: a[1], ok: a[2] }; });
+  return db;
+}
+
+/* ===== 变式生成器 ===== */
+const CORE = (() => {
+  const VF = [
+    ['act','acted','in a play','u1'],['practise','practised','singing','u1'],['try','tried','her best','u1'],
+    ['finish','finished','the poster','u1'],['break','broke','the glass','u2'],['repair','repaired','the book','u2'],
+    ['sell','sold','the ox','u2'],['tell','told','the truth','u2'],['cry','cried','loudly','u2'],
+    ['develop','developed','hybrid rice','u3'],['grow','grew','rice','u3'],['win','won','a prize','u3'],
+    ['teach','taught','us history','u3'],['write','wrote','a poem','u3'],['feed','fed','the animals','u3'],
+    ['climb','climbed','a mountain','u4'],['hold','held','a party','u4'],['visit','visited','our grandparents','u4'],
+    ['blow','blew','out the candles','u4'],['give','gave','me a gift','u4'],
+    ['throw','threw','the rubbish into the bin','u5'],['fall','fell','down on the floor','u5'],['sweep','swept','the ground','u5'],
+    ['pick','picked','up the litter','u5'],['start','started','a cleaning group','u5'],
+    ['save','saved','a lot of water','u6'],['waste','wasted','too much paper','u6'],['brush','brushed','my teeth','u6'],
+    ['sort','sorted','the rubbish','u7'],['recycle','recycled','the bottles','u7'],['burn','burnt','the rubbish','u7'],
+    ['pay','paid','in cash','u8'],['spend','spent','a lot of time','u8'],['compare','compared','the two photos','u8']
+  ];
+  const SUBJ = [
+    ['Sam','was',0],['Bobby','was',0],['Mrs Fox','was',0],['Lily','was',0],['My father','was',0],
+    ['Yuan Longping','was',0],['The old man','was',0],['We','were',1],['They','were',1],
+    ['The children','were',1],['My friends','were',1],['My grandparents','were',1]
+  ];
+  const TIME = ['yesterday','last week','last Sunday','two days ago','last year','this morning','last night'];
+  const FAMILY = [
+    ['honest','Honesty','______ (honest) is the best policy.','抽象名词作主语','作主语要用名词 honesty，句首大写；抽象名词谓语用单数 is。'],
+    ['important','importance','We all know the ______ (important) of honesty.','important → importance','the … of 中间要名词，important 的名词是 importance。'],
+    ['careful','carefully','He repaired the book ______ (careful).','形容词 → 副词','修饰动词 repaired 用副词 carefully。'],
+    ['science','scientist','Tu Youyou is a great ______ (science).','science → scientist','指人用 -ist 后缀：scientist 科学家。'],
+    ['invent','inventor','Edison was a famous ______ (invent).','invent → inventor','-or 指人，-ion 指物（invention）。'],
+    ['music','musician','Beethoven was a great ______ (music).','music → musician','指人用 musician；music 不可数。'],
+    ['hero','heroes','Many ______ (hero) are around us.','hero → heroes','以 o 结尾多数加 -es。'],
+    ['study','studies','He did a lot of ______ (study) on rice.','study → studies','do studies on sth 做研究，study 作名词可数。'],
+    ['electric','electricity','We can save ______ (electric).','electric → electricity','save 后面接名词 electricity，不可数。'],
+    ['wonder','wonderful','This is a ______ (wonder) journey.','wonder → wonderful','修饰名词用形容词 wonderful。'],
+    ['tooth','teeth','We brush our ______ (tooth) twice a day.','tooth → teeth','不规则复数。'],
+    ['hero','heroes','The ______ (hero) in the story are brave.','名词复数','hero 加 -es。']
+  ];
+  const PAT = [
+    ['She is good at','pictures.','draw','drawing','be good at + doing','at 是介词，后面动词加 -ing'],
+    ['He kept','and trying.','think','thinking','keep doing','keep 后面接动名词'],
+    ['He never gave up','new ideas.','try','trying','give up doing','give up 后接动名词'],
+    ['Thanks for','the shopping.','do','doing','介词 + doing','for 是介词，后接 doing'],
+    ['I want','you.','help','to help','want to do','want 后接不定式'],
+    ['Would you like','to my party?','come','to come','would like to do','would like 后接不定式'],
+    ['My mother asked me','my homework first.','do','to do','ask sb to do','ask sb to do sth'],
+    ['He began','on hybrid rice.','work','to work','begin to do','begin 后接 to do 或 doing'],
+    ['I saw him','to school just now.','go','go','see sb do','看见全过程，省 to'],
+    ['Stop',', please. The class begins.','talk','talking','stop doing','停止正在做的事'],
+    ['Let\'s','a cleaning group.','start','start','Let\'s + 原形','Let\'s 后接原形'],
+    ['We can help','the city clean.','keep','keep','help sb do','help 后接原形或 to do']
+  ];
+  const PL = [['hero','heroes','以 o 结尾多数加 -es'],['potato','potatoes','以 o 结尾加 -es'],['photo','photos','photo 例外，只加 -s'],
+    ['child','children','不规则复数'],['man','men','不规则复数'],['woman','women','woman→women'],['tooth','teeth','不规则复数'],
+    ['foot','feet','不规则复数'],['box','boxes','s 结尾加 -es'],['country','countries','辅音+y 变 i 加 -es'],
+    ['story','stories','辅音+y 变 i 加 -es'],['knife','knives','f/fe 改 v 加 -es'],['wolf','wolves','f 改 v 加 -es']];
+  const ORD = [['one','first'],['two','second'],['three','third'],['four','fourth'],['five','fifth'],['six','sixth'],
+    ['seven','seventh'],['eight','eighth'],['nine','ninth'],['ten','tenth'],['eleven','eleventh'],['twelve','twelfth'],['twenty','twentieth']];
+
+  function four(ans, cands) {
+    const out = [ans];
+    const pool = (cands || []).concat([ans + 's', ans + 'ed', ans + 'ing', 'to ' + ans, ans + 'ly', ans + 'th', ans + 'es']);
+    pool.forEach(c => { if (out.length < 4 && c && String(c) !== String(ans) && out.indexOf(c) < 0) out.push(c); });
+    return shuffle(out.slice(0, 4));
+  }
+
+  const G = {};
+
+  const mk = (tag, o) => Object.assign({ tag, gen: true, id: 'g_' + tag + '_' + Math.random().toString(36).slice(2, 8) }, o);
+
+  G.past_form = { label:'动词过去式', u:'u2', desc:'看到 yesterday / last week 就用过去式', make() {
+    const [v, p, o, u] = pick(VF), [s, be, pl] = pick(SUBJ), t = pick(TIME);
+    const opts = shuffle([p, v, v + 's', v + 'ing']);
+    return mk('past_form', { u, lv: 1, q: s + ' ______ (' + v + ') ' + o + ' ' + t + '.', o: opts, a: opts.indexOf(p),
+      p:'一般过去时：' + v + ' → ' + p, w: t + ' 是过去时间标志，所以用过去式 ' + p + '。', k:'过去时间标志词：yesterday / last week / … ago / just now。看到就把动词变过去式。' });
+  } };
+
+  G.past_neg = { label:'过去时否定', u:'u2', desc:'didn\'t 后面一定回原形', make() {
+    const [v, p, o, u] = pick(VF), [s] = pick(SUBJ), t = pick(TIME);
+    const opts = shuffle(["didn't " + v, "didn't " + p, "doesn't " + v, "wasn't " + v]);
+    return mk('past_neg', { u, lv: 1, q: s + ' ______ (not ' + v + ') ' + o + ' ' + t + '.', o: opts, a: opts.indexOf("didn't " + v),
+      p:'过去时否定：didn\'t + 原形', w:'didn\'t 已经表示过去，后面动词必须回原形：didn\'t ' + v + '。', k:'否定三步：找过去式 → 加 didn\'t → 动词还原。× didn\'t ' + p });
+  } };
+
+  G.be_past = { label:'was / were', u:'u2', desc:'be 动词的过去式', make() {
+    const [s, be, pl] = pick(SUBJ), t = pick(TIME);
+    const opts = shuffle(['was', 'were', 'is', 'are']);
+    return mk('be_past', { u:'u2', lv:1, q: s + ' ______ at home ' + t + '.', o: opts, a: opts.indexOf(be),
+      p:'be 动词过去式', w:'主语 ' + s + ' 是' + (pl ? '复数' : '单数') + '，' + t + ' 是过去时间，用 ' + be + '。', k:'am/is → was；are → were。be 动词的句子不用 did。' });
+  } };
+
+  G.wh_word = { label:'疑问词辨析', u:'u3', desc:'Who / Whose / When / Why / How', make() {
+    const M = [
+      ['— ______ book is this?\n— It\'s Bobby\'s.', 'Whose', ['Who','Whose','Which','What'], '问“谁的书”用 whose + 名词。'],
+      ['— ______ did his dreams come true?\n— He worked hard.', 'How', ['What','Why','How','When'], '答语讲方式，用 How。'],
+      ['— ______ are you so happy?\n— Because I have a good idea.', 'Why', ['When','Why','How','Where'], 'Because 答原因，问句用 Why。'],
+      ['— ______ did he develop hybrid rice?\n— In 1973.', 'When', ['Where','When','Who','Why'], '答时间是年份，用 When。'],
+      ['— ______ was Yuan Longping?\n— A rice scientist.', 'Who', ['What','Who','Whose','How'], '问身份用 Who + was。'],
+      ['— ______ do you go plogging?\n— Every Sunday.', 'How often', ['How long','How often','How many','How much'], '答语表频率，用 How often。']
+    ];
+    const [q, ans, opts0, why] = pick(M); const opts = shuffle(opts0);
+    return mk('wh_word', { u:'u3', lv:2, q, o: opts, a: opts.indexOf(ans), p:'特殊疑问词辨析', w: why, k:'问时间 When，问地点 Where，问原因 Why，问方式 How，问频率 How often。' });
+  } };
+
+  G.word_family = { label:'词族变形', u:'u3', desc:'honest→honesty 这类“适当形式”', make() {
+    const [root, ans, sent, point, why] = pick(FAMILY);
+    const opts = four(ans, [root, root + 'ly', root + 's', root + 'ing', root + 'ed']);
+    return mk('word_family', { u:'u3', lv:2, q: sent, o: opts, a: opts.indexOf(ans), p: point, w: why,
+      k:'词形转换先判断句子缺什么词性：缺主语/宾语用名词，缺定语/表语用形容词，修饰动词用副词。' });
+  } };
+
+  G.verb_pattern = { label:'to do 还是 doing', u:'u3', desc:'搭配决定形式，最大得分区', make() {
+    const [pre, post, base, ans, point, why] = pick(PAT);
+    const wrong = ans.indexOf('to ') === 0 ? base : (ans.endsWith('ing') ? 'to ' + base : base + 'ing');
+    const opts = four(ans, [wrong, base + 's', base, base + 'ing', 'to ' + base, base + 'ed']);
+    return mk('verb_pattern', { u:'u3', lv:2, q: pre + ' ______ (' + base + ') ' + post, o: opts, a: opts.indexOf(ans), p: point, w: why + '，所以填 ' + ans + '。',
+      k:'只接 doing：enjoy / keep / finish / practise / give up / be good at / thanks for。只接 to do：want / would like / ask sb / begin / decide / hope。' });
+  } };
+
+  G.plural = { label:'名词复数', u:'u3', desc:'heroes / knives / teeth', make() {
+    const [s, p, why] = pick(PL);
+    const opts = four(p, [s + 's', s + 'es', s, s + 'ies']);
+    return mk('plural', { u:'u3', lv:1, q:'There are many ______ (' + s + ') in the story.', o: opts, a: opts.indexOf(p), p:'名词复数：' + s + ' → ' + p, w: why + '。',
+      k:'复数规则：一般 +s；s/x/ch/sh + es；辅音+y 变 i 加 es；f/fe 改 v 加 es；不规则单独记。' });
+  } };
+
+  G.ordinal = { label:'序数词', u:'u4', desc:'ninth / twelfth / on the … day', make() {
+    const [c, o] = pick(ORD);
+    const opts = shuffle([o, c + 'th', o + 'th', c + 'st']);
+    const four = opts.filter((x, i, arr) => arr.indexOf(x) === i).slice(0, 4);
+    return mk('ordinal', { u:'u4', lv:2, q:'It\'s on the ______ (' + c + ') day of the lunar month.', o: four, a: four.indexOf(o),
+      p:'序数词：' + c + ' → ' + o, w:'表示“第几个”用序数词，前面加 the。' + (o === 'ninth' ? ' nine 要去 e 加 th。' : (o === 'twelfth' ? ' twelve 要 ve 改 f 加 th。' : '')),
+      k:'特殊序数词：first, second, third, fifth, eighth, ninth, twelfth, twentieth。' });
+  } };
+
+  G.prep_time = { label:'in / on / at', u:'u4', desc:'年份、日期、岁数的介词', make() {
+    const M = [
+      ['Yuan Longping was born ______ 1930.', 'in', ['in','on','at','for'], '年份前用 in。'],
+      ['The festival is ______ the ninth day of the month.', 'on', ['in','on','at','of'], '具体某一天用 on。'],
+      ['He began to work ______ the age of six.', 'at', ['in','on','at','for'], '固定搭配 at the age of。'],
+      ['Earth Day is ______ April 22nd.', 'on', ['in','on','at','for'], '具体日期用 on。'],
+      ['We have an English class ______ Monday morning.', 'on', ['in','on','at','to'], '具体某天的上午用 on。']
+    ];
+    const [q, ans, opts0, why] = pick(M); const opts = shuffle(opts0);
+    return mk('prep_time', { u:'u4', lv:2, q, o: opts, a: opts.indexOf(ans), p:'时间介词 in / on / at', w: why,
+      k:'in + 年/月/季节；on + 具体某天；at + 钟点/年龄。' });
+  } };
+
+  G.sva = { label:'主谓一致', u:'u2', desc:'everyone / honesty 作主语用单数', make() {
+    const M = [
+      ['Everyone ______ a dream.', 'has', ['have','has','is having','had'], 'everyone 作主语用单数。'],
+      ['Honesty ______ important.', 'is', ['are','is','were','be'], '抽象名词不可数，谓语用 is。'],
+      ['Listen! Someone ______ in the next room.', 'is singing', ['sing','sings','is singing','are singing'], 'Listen! 提示进行时，someone 用单数。'],
+      ['There ______ some rubbish on the ground.', 'is', ['is','are','have','has'], 'rubbish 不可数。'],
+      ['These days many people ______ at home.', 'work', ['work','works','worked','working'], 'people 是复数。']
+    ];
+    const [q, ans, opts0, why] = pick(M); const opts = shuffle(opts0);
+    return mk('sva', { u:'u2', lv:2, q, o: opts, a: opts.indexOf(ans), p:'主谓一致', w: why,
+      k:'everyone / someone / nobody / each 用单数；people 用复数；不可数名词用单数。' });
+  } };
+
+  G.continuous = { label:'现在进行时', u:'u1', desc:'Look! / Listen! → be + doing', make() {
+    const A = [['The children','are','play','football'],['Sam','is','read','a storybook'],['My mother','is','cook','dinner'],
+      ['The boys','are','swim','in the lake'],['Grandma','is','chat','with her friends'],['Lily','is','practise','singing']];
+    const [s, be, v, o] = pick(A);
+    const ing = v === 'swim' ? 'swimming' : v === 'chat' ? 'chatting' : v === 'practise' ? 'practising' : v + 'ing';
+    const opts = four(ing, [v, v + 's', 'to ' + v, v + 'ed']);
+    const cue = Math.random() > .5 ? 'Look!' : 'Listen!';
+    return mk('continuous', { u:'u1', lv:2, q: cue + ' ' + s + ' ______ (' + v + ') ' + o + '.', o: opts, a: opts.indexOf(ing),
+      p:'现在进行时：be + doing', w: cue + ' 提示动作正在进行，主语 ' + s + ' 用 ' + be + '，动词变 ' + ing + '。',
+      k:'现在进行时：am/is/are + doing。标志词 Look! / Listen! / now / at the moment。' });
+  } };
+
+  G.will_future = { label:'一般将来时 will', u:'u6', desc:'明天做什么：will + 原形', make() {
+    const M = [
+      ['We ______ pick up the rubbish tomorrow.', 'will', ['will','was','did','are'], 'tomorrow 提示将来，用 will。'],
+      ['— Will you join us? — Yes, I ______ .', 'will', ['do','will','am','did'], 'Will 问用 will 答。'],
+      ['— Will you use a plastic bag? — No, I ______ .', "won't", ["don't","won't","didn't","am not"], 'Will 问的否定简答用 won\'t。'],
+      ['What ______ you draw for the poster tomorrow?', 'will', ['do','will','did','are'], '问将来做什么用 will。'],
+      ['I ______ to school tomorrow to save energy.', 'will walk', ['walk','walked','will walk','walking'], 'tomorrow 用将来时。']
+    ];
+    const [q, ans, opts0, why] = pick(M); const opts = shuffle(opts0);
+    return mk('will_future', { u:'u6', lv:1, q, o: opts, a: opts.indexOf(ans), p:'一般将来时 will', w: why,
+      k:'will + 动词原形；否定 won\'t；疑问把 will 提前。标志词 tomorrow / next week / soon。' });
+  } };
+
+  G.exclamation = { label:'感叹句 What / How', u:'u7', desc:'What a …! / How …!', make() {
+    const M = [
+      ['______ a beautiful picture!', 'What', ['What','How','What an','How a'], '感叹名词短语用 What，picture 可数加 a。'],
+      ['______ wonderful the show is!', 'How', ['What','How','What a','How a'], '感叹形容词用 How。'],
+      ['______ clever boy he is!', 'What a', ['What a','How','What','How a'], 'boy 可数单数，用 What a。'],
+      ['______ nice weather!', 'What', ['What','How','What a','How a'], 'weather 不可数，What 后不加 a。'],
+      ['______ fast the train runs!', 'How', ['What','How','What a','How a'], '感叹副词 fast 用 How。']
+    ];
+    const [q, ans, opts0, why] = pick(M); const opts = shuffle(opts0);
+    return mk('exclamation', { u:'u7', lv:2, q, o: opts, a: opts.indexOf(ans), p:'感叹句 What / How', w: why,
+      k:'What + a/an + adj. + 名词! ／ How + adj./adv. + 主语 + 谓语! 中心词是名词用 What，是形容词副词用 How。' });
+  } };
+
+  G.there_be = { label:'there be 句型', u:'u1', desc:'There was / There were', make() {
+    const M = [
+      ['There ______ a lot of words in the play last week.', 'were', ['was','were','is','are'], 'words 复数 + 过去。'],
+      ['There ______ a poster on the wall long ago.', 'was', ['was','were','are','be'], 'a poster 单数 + 过去。'],
+      ['There ______ some rubbish on the ground now.', 'is', ['is','are','have','has'], 'rubbish 不可数。'],
+      ['There ______ a pen and two books on the desk.', 'is', ['is','are','have','has'], '就近原则看 a pen。'],
+      ['There ______ many kids at the party last night.', 'were', ['was','were','is','are'], 'kids 复数 + 过去。']
+    ];
+    const [q, ans, opts0, why] = pick(M); const opts = shuffle(opts0);
+    return mk('there_be', { u:'u1', lv:1, q, o: opts, a: opts.indexOf(ans), p:'there be 的主谓一致', w: why,
+      k:'There is/was + 单数/不可数；There are/were + 复数。就近原则只看 be 后第一个名词。' });
+  } };
+
+  G.phrase_fill = { label:'固定搭配', u:'u5', desc:'汉译英常考短语', make() {
+    const M = [
+      ['我能从伟人身上学到什么？\nWhat can you ______ great people?', 'learn from', ['learn from','learn to','learn about','learn with'], 'learn from sb 向某人学习。'],
+      ['他六岁时就开始干农活。\nHe began to work on the farm ______ six.', 'at the age of', ['at the age of','in the age of','on the age of','for the age of'], 'at the age of + 数字。'],
+      ['她因为帮助别人而闻名。\nShe is ______ helping others.', 'famous for', ['famous for','famous as','famous of','famous in'], 'be famous for + 原因。'],
+      ['别放弃，继续努力！\nDon\'t ______ and keep working hard!', 'give up', ['give up','give in','give out','give away'], 'give up 放弃。'],
+      ['我们可以走路而不是坐车。\nWe can walk ______ taking a car.', 'instead of', ['instead of','instead','because of','in front of'], 'instead of + doing。'],
+      ['我们应该照顾老人。\nWe should ______ old people.', 'look after', ['look after','look at','look for','look up'], 'look after = take care of。']
+    ];
+    const [q, ans, opts0, why] = pick(M); const opts = shuffle(opts0);
+    return mk('phrase_fill', { u:'u5', lv:2, q, o: opts, a: opts.indexOf(ans), p:'固定搭配', w: why,
+      k:'短语靠“动词 + 介词”整体记，换一个介词意思全变：look after 照顾 / look for 寻找 / look up 查阅。' });
+  } };
+
+  return { G, gen(tag) { const g = G[tag] || G.past_form; return g.make(); },
+    variants(item, n) {
+      const tag = item && item.tag && G[item.tag] ? item.tag : 'past_form';
+      return Array.from({ length: n || 3 }, () => G[tag].make());
+    },
+    ORDER: Object.keys(G) };
+})();
+
+/* ===== 状态 ===== */
+const S = { view: 'home', user: null, unit: 'u1', tab: 'words', q: null, fabTag: null, toast: '', busy: false };
+
+const view = () => document.getElementById('view');
+
+function toast(msg) {
+  S.toast = msg;
+  const old = document.getElementById('tst'); if (old) old.remove();
+  const t = el('div', '', esc(msg)); t.id = 'tst';
+  t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#1A1713;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;z-index:99;max-width:82vw;text-align:center';
+  document.body.appendChild(t);
+  setTimeout(() => { if (t.parentNode) t.remove(); }, 2200);
+}
+
+/* ===== 数据访问 ===== */
+const byUnit = u => UNITS.filter(x => x.id === u)[0];
+const unitName = u => { const U = byUnit(u); return U ? U.no + ' ' + U.title : u; };
+const tagLabel = t => (CORE.G[t] ? CORE.G[t].label : t);
+const itemsOf = u => BANK.filter(x => x.u === u);
+const findItem = id => BANK.filter(x => x.id === id)[0] || null;
+const kindOf = it => it.type === 'multi' ? 'multi' : (it.o && it.o.length ? 'mcq' : 'fill');
+
+/* ===== 判分 ===== */
+function judge(it, input) {
+  if (kindOf(it) === 'mcq') return String(input).toUpperCase() === L(it.a);
+  const acc = [it.ans].concat(it.accept || []);
+  const n = norm(input);
+  return acc.some(x => norm(x) === n) || norm(input).replace(/\bdo not\b/g, "don't") === norm(it.ans);
+}
+
+/* ===== 记录 ===== */
+function record(it, ok) {
+  const db = Store.get();
+  const id = it.id, tag = it.tag || '', u = it.u || '';
+  const r = db.log[id] || (db.log[id] = { n: 0, ok: 0 });
+  r.n++; if (ok) r.ok++; r.tag = tag; r.u = u; r.p = it.p; r.last = Date.now();
+  const dk = todayKey(); const d = db.daily[dk] || (db.daily[dk] = { n: 0, ok: 0 });
+  d.n++; if (ok) d.ok++;
+  if (!ok) {
+    const w = db.wrong[id] || (db.wrong[id] = { n: 0, fixed: 0 });
+    w.n++; w.last = Date.now();
+    if (!findItem(id)) w.item = it; else delete w.item;
+  } else if (db.wrong[id]) {
+    db.wrong[id].fixed = (db.wrong[id].fixed || 0) + 1; db.wrong[id].last = Date.now();
+  }
+  Store.save();
+}
+const wrongItem = key => { const w = Store.get().wrong[key]; return w && w.item ? w.item : findItem(key); };
+
+function stats() {
+  const db = Store.get(); let n = 0, ok = 0;
+  Object.keys(db.log).forEach(k => { n += db.log[k].n || 0; ok += db.log[k].ok || 0; });
+  const dk = todayKey(); const d = db.daily[dk] || { n: 0, ok: 0 };
+  const pending = Object.keys(db.wrong).filter(k => (db.wrong[k].fixed || 0) < 2).length;
+  return { n, ok, rate: n ? Math.round(ok / n * 100) : 0, today: d, pending, all: Object.keys(db.wrong).length };
+}
+
+/* ===== 组卷 ===== */
+function buildQueue(unit, size) {
+  let list = unit === 'all' ? BANK.slice() : itemsOf(unit);
+  list = shuffle(list);
+  if (size && size < list.length) {
+    const mcq = list.filter(x => kindOf(x) === 'mcq');
+    const other = list.filter(x => kindOf(x) !== 'mcq');
+    const wantMcq = Math.min(mcq.length, Math.round(size * 0.75));
+    const out = mcq.slice(0, wantMcq).concat(other.slice(0, size - wantMcq));
+    list = shuffle(out);
+  }
+  return list;
+}
+function startQuiz(items, title, key) {
+  if (!items.length) { toast('这一组还没有题目'); return; }
+  S.q = { items, i: 0, pick: null, input: '', submitted: false, ok: null, res: [], title, key: key || '' };
+  S.view = 'quiz'; render(); window.scrollTo(0, 0);
+}
+
+/* ===== 登录页 ===== */
+let authTab = 'login';
+function renderAuth() {
+  const err = S.authErr ? '<div class="note" style="margin-top:12px">' + esc(S.authErr) + '</div>' : '';
+  const login = `
+    <div class="field"><input id="au" autocomplete="username" placeholder="账号（英文或数字）" spellcheck="false"></div>
+    <div class="field"><input id="ap" type="password" autocomplete="current-password" placeholder="密码"></div>
+    <div class="btnrow" style="margin-top:16px"><button class="btn block" data-act="do-login">登录</button></div>`;
+  const reg = `
+    <div class="field"><input id="ru" placeholder="账号（2–16 位字母/数字/下划线）" spellcheck="false"></div>
+    <div class="field"><input id="rn" placeholder="你的名字（老师看得懂的名字）"></div>
+    <div class="field"><input id="rc" placeholder="班级（可留空），如 六(1)班"></div>
+    <div class="field"><input id="rp" type="password" placeholder="设置密码（至少 4 位）"></div>
+    <div class="field"><input id="rp2" type="password" placeholder="再输一次密码"></div>
+    <div class="field"><label class="tiny muted"><input type="checkbox" id="rrole" style="width:auto;margin-right:6px">我是老师（可看班级汇总）</label></div>
+    <div class="btnrow" style="margin-top:16px"><button class="btn block" data-act="do-reg">注册并进入</button></div>`;
+  return `
+  <div class="authwrap">
+    <div class="authcard">
+      <div class="kicker">译林版（三起）· 六年级上册 · 2026 秋</div>
+      <h1>英语练习台</h1>
+      <p class="small muted">登录后开始练习，错题和进度只跟你的账号走。</p>
+      <div class="tabs" style="margin:16px -16px 0">
+        <button class="tab" data-act="auth-tab" data-id="login" aria-selected="${authTab === 'login'}">登录</button>
+        <button class="tab" data-act="auth-tab" data-id="reg" aria-selected="${authTab === 'reg'}">注册新账号</button>
+      </div>
+      <div style="padding-top:16px">${authTab === 'login' ? login : reg}</div>
+      ${err}
+      <div class="hero-note" style="margin-top:18px">第一次用就先注册。账号密码只保存在这台设备上；换设备时，在「我的 → 同步码」把进度搬过去。</div>
+    </div>
+  </div>`;
+}
+
+/* ===== 首页 ===== */
+function renderHome() {
+  const st = stats(), db = Store.get();
+  let h = '';
+  h += `<div class="today">
+    <div><div class="k">今日已做</div><div class="v">${st.today.n}<span>题</span></div></div>
+    <div><div class="k">今日正确率</div><div class="v">${st.today.n ? Math.round(st.today.ok / st.today.n * 100) : 0}<span>%</span></div></div>
+    <div><div class="k">待攻克错题</div><div class="v">${st.pending}<span>道</span></div></div>
+  </div>`;
+  h += `<div class="hero-note">累计 <b>${st.n}</b> 题，总正确率 <b>${st.rate}%</b>。六年级上册就三件事：<b>时态</b>（过去时 → 将来时 will）、<b>动词搭配</b>（to do / doing）、<b>词形变化</b>。下面每个单元都按这三条出题。</div>`;
+
+  if (db.last && db.last.key) {
+    h += `<h2 class="sec">继续</h2><div class="rowlist"><button class="row" data-act="go-last">
+      <span class="idx">▶</span><span class="mid"><span class="t">${esc(db.last.title || '上次练习')}</span>
+      <span class="s">上次 · ${fmtDate(db.last.at)}</span></span><span class="arrow">›</span></button></div>`;
+  }
+
+  h += `<h2 class="sec">按单元练 · 8 个单元</h2><div class="rowlist">`;
+  UNITS.forEach(U => {
+    const list = itemsOf(U.id);
+    let seen = 0, okc = 0;
+    Object.keys(db.log).forEach(k => { const r = db.log[k]; if (r.u === U.id) { seen += r.n; okc += r.ok; } });
+    const pct = seen ? Math.round(okc / seen * 100) : 0;
+    h += `<button class="row" data-act="unit" data-id="${U.id}">
+      <span class="idx">${U.no}</span>
+      <span class="mid"><span class="t">${esc(U.title)} <span class="small muted">${esc(U.cn)}</span></span>
+      <span class="s">${esc(U.theme)} · ${list.length} 题 · ${list.filter(x => kindOf(x) === 'mcq').length} 道单选</span>
+      ${seen ? `<span class="meter"><i style="width:${pct}%"></i></span>` : ''}</span>
+      <span class="arrow">›</span></button>`;
+  });
+  h += `</div>`;
+
+  h += `<h2 class="sec">整卷与工具</h2><div class="rowlist">`;
+  h += row('▤', '综合卷（跨单元 20 题）', '八单元混排：时态 + 词形 + 搭配', 'start-all');
+  h += row('∞', '变式工厂', '选一个考点，无限出新题，每题四层解析', 'fab');
+  h += row('✓', '错题本', st.pending ? `有 ${st.pending} 道待攻克，连对 2 次自动移出` : '做错的题会自动收进来', 'errors');
+  h += row('⌘', '语法地图', '一张图看懂六上：过去时 → will → 感叹句', 'know');
+  h += `</div>`;
+
+  h += `<footer class="colophon">译林版（三起）六年级上册（2024 版，2026 秋启用）· 本地运行，进度只存在这台设备。<br>
+  题库依据《亮点给力·提优课时作业本》六年级上册与教材单元整理，共 ${BANK.length} 道，另有 15 类变式生成器。<br>
+  解析为教学整理，个别题目以原书为准。</footer>`;
+  return h;
+}
+function row(icon, title, sub, act, id) {
+  return `<button class="row" data-act="${act}"${id ? ` data-id="${id}"` : ''}>
+    <span class="idx">${icon}</span><span class="mid"><span class="t">${esc(title)}</span>
+    <span class="s">${esc(sub)}</span></span><span class="arrow">›</span></button>`;
+}
+
+/* ===== 单元页 ===== */
+function renderUnit() {
+  const U = byUnit(S.unit); if (!U) return '<p>没有这个单元</p>';
+  const tab = S.tab, list = itemsOf(U.id);
+  let h = `<div class="unithead"><div class="no">${U.no}</div><div><h2>${esc(U.title)}</h2>
+    <div class="cn"><b>${esc(U.cn)}</b> · ${esc(U.theme)} · 来源：${esc(U.src)}</div></div></div>`;
+  h += `<div class="btnrow" style="margin:14px 0 4px">
+    <button class="btn sm" data-act="start-unit" data-id="${U.id}">练 12 题</button>
+    <button class="btn sm ghost" data-act="start-unit-all" data-id="${U.id}">练全部（${list.length}）</button>
+    <button class="btn sm ghost" data-act="start-unit-mcq" data-id="${U.id}">只练单选</button></div>`;
+  h += `<div class="tabs">${['words:词汇', 'phrases:短语', 'patterns:句型', 'grammar:语法', 'traps:易错'].map(x => {
+    const [k, label] = x.split(':');
+    return `<button class="tab" data-act="tab" data-id="${k}" aria-selected="${tab === k}">${label}</button>`;
+  }).join('')}</div>`;
+
+  if (tab === 'words') {
+    h += `<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th class="en">单词</th><th>词性</th><th>词义</th><th>读</th></tr></thead><tbody>`;
+    U.words.forEach(w => {
+      h += `<tr><td class="en">${esc(w[0])}</td><td>${esc(w[1])}</td><td>${esc(w[2])}</td>
+        <td><button class="btn plain small" data-act="speak" data-id="${esc(w[0])}">🔊</button></td></tr>`;
+    });
+    h += `</tbody></table></div><p class="tiny muted" style="margin-top:8px">点 🔊 用系统发音朗读（需要设备能出声）。</p>`;
+  }
+  if (tab === 'phrases') {
+    h += `<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th class="en">搭配</th><th>中文</th></tr></thead><tbody>`;
+    U.phrases.forEach(p => { h += `<tr><td class="en">${esc(p[0])}</td><td>${esc(p[1])}</td></tr>`; });
+    h += `</tbody></table></div><p class="tiny muted" style="margin-top:8px">自测：遮住右列看英文说中文；再遮左列看中文写英文。</p>`;
+  }
+  if (tab === 'patterns') {
+    h += `<div style="margin-top:14px">`;
+    U.patterns.forEach(p => {
+      h += `<div class="panel"><div style="font-family:var(--en);font-size:16.5px;line-height:1.6">${esc(p.en)}</div>
+        <div class="small muted" style="margin-top:4px">${esc(p.cn)}</div>
+        <div class="tiny" style="margin-top:8px;color:var(--gold)">考点：${esc(p.note)}</div></div>`;
+    });
+    h += `</div>`;
+  }
+  if (tab === 'grammar') {
+    h += `<div style="margin-top:14px">`;
+    U.grammar.forEach(g => {
+      h += `<div class="panel"><h3>${esc(g.t)}</h3>${formulaHtml(g.f)}
+        <div style="font-family:var(--en);font-size:15px;margin-top:8px;color:var(--ink2)">${esc(g.eg)}</div>
+        <div class="note" style="margin-top:10px">${esc(g.warn)}</div></div>`;
+    });
+    h += `</div>`;
+  }
+  if (tab === 'traps') {
+    h += `<div class="panel" style="margin-top:14px"><h3>考前 5 分钟只看这一页</h3>
+      <ol style="margin:6px 0 0;padding-left:20px;font-size:14.5px;line-height:1.95">`;
+    U.traps.forEach(t => { h += `<li>${esc(t)}</li>`; });
+    h += `</ol></div>`;
+  }
+  h += `<div class="btnrow" style="margin-top:22px"><button class="btn ghost sm" data-act="home">← 返回首页</button></div>`;
+  return h;
+}
+function formulaHtml(f) {
+  const s = String(f || '');
+  if (s.indexOf('／') < 0) return `<div class="fval">${esc(s)}</div>`;
+  return s.split('／').map(p => {
+    p = p.trim(); let i = p.indexOf('：'); if (i < 0) i = p.indexOf(':');
+    if (i > 0) return `<div class="kv"><div class="k">${esc(p.slice(0, i))}</div><div class="fval" style="padding:0">${esc(p.slice(i + 1).trim())}</div></div>`;
+    return `<div class="fval" style="padding:0 0 6px">${esc(p)}</div>`;
+  }).join('');
+}
+
+/* ===== 答题 ===== */
+function renderQuiz() {
+  const q = S.q; if (!q) return '<p>没有题目</p>';
+  const it = q.items[q.i]; if (!it) return renderResult();
+  const k = kindOf(it);
+  let h = `<div class="quizbar"><i style="width:${Math.round(q.i / q.items.length * 100)}%"></i></div>`;
+  h += `<div class="qmeta"><span>第 ${q.i + 1} / ${q.items.length} 题 · ${esc(q.title)}</span>
+    <span class="src">${it.gen ? '变式题' : (byUnit(it.u) ? byUnit(it.u).no : '综合')}</span></div>`;
+
+  if (it.ctx && PASSAGES[it.ctx]) {
+    h += `<details class="ctx" open><summary>${esc(PASSAGES[it.ctx].title)}（点开/收起）</summary>
+      <div class="body">${esc(PASSAGES[it.ctx].text)}</div></details>`;
+  }
+  if (k === 'multi') {
+    h += `<div class="stem" style="font-family:var(--zh);font-size:14px;color:var(--ink2)">${esc(it.q)}</div>`;
+    h += `<div class="passage" id="passageBox">${renderPassage(PASSAGES[it.ctx].text, q.submitted ? q : null, it)}</div>`;
+  } else {
+    h += `<div class="stem">${fmtStem(it.q)}</div>`;
+    if (k === 'mcq') {
+      h += `<div class="opts">`;
+      it.o.forEach((o, i) => {
+        let cls = 'opt';
+        if (q.submitted) {
+          if (i === it.a) cls += ' ok';
+          else if (q.pick === L(i)) cls += ' bad';
+        } else if (q.pick === L(i)) cls += ' sel';
+        h += `<button class="${cls}" data-act="pick" data-id="${L(i)}"${q.submitted ? ' disabled' : ''}>
+          <span class="lt">${L(i)}</span><span class="tx">${esc(o)}</span></button>`;
+      });
+      h += `</div>`;
+    } else {
+      h += `<div class="field"><input id="ansInput" autocomplete="off" autocapitalize="off" spellcheck="false"
+        placeholder="填一个词或词组" value="${esc(q.input)}"${q.submitted ? ' disabled' : ''}>
+        <div class="hintline">只填横线上的内容；大小写和句末标点不扣分。</div></div>`;
+    }
+  }
+
+  if (!q.submitted) {
+    h += `<div class="btnrow" style="margin-top:18px"><button class="btn block" data-act="submit">提交答案</button></div>`;
+  } else {
+    h += feedback(it, q.ok);
+  }
+  return h;
+}
+function fmtStem(s) {
+  const parts = String(s).split('\n');
+  let out = esc(parts[0]);
+  for (let i = 1; i < parts.length; i++) out += `<span class="cnq">${esc(parts[i])}</span>`;
+  return out;
+}
+function renderPassage(text, q, it) {
+  let out = '', last = 0; const re = /_{2,}\s*\((\d+)\)/g; let m;
+  while ((m = re.exec(text)) !== null) {
+    const n = m[1];
+    out += esc(text.slice(last, m.index));
+    const val = q && q.multiIn ? (q.multiIn[n] || '') : '';
+    const cls = q && q.multiOk ? (q.multiOk[n] ? ' class="ok"' : ' class="bad"') : '';
+    out += `<input data-blank="${n}" autocomplete="off" spellcheck="false" value="${esc(val)}"${cls}${q ? ' disabled' : ''}>`;
+    last = m.index + m[0].length;
+  }
+  out += esc(text.slice(last));
+  return out;
+}
+function answerText(it) {
+  if (kindOf(it) === 'mcq') return L(it.a) + '. ' + it.o[it.a];
+  if (kindOf(it) === 'multi') return (it.blanks || []).map(b => b.answer).join(', ');
+  return it.ans;
+}
+function feedback(it, ok) {
+  let h = `<div class="fb ${ok ? 'ok' : 'bad'}"><div class="head"><span>${ok ? '✓ 正确' : '✗ 再想一步'}</span>
+    <span class="tiny">${esc(it.p || '')}</span></div><div class="body"><dl>`;
+  h += `<dt>答案</dt><dd class="en">${esc(answerText(it))}</dd>`;
+  h += `<dt>考点</dt><dd>${esc(it.p || '')}</dd>`;
+  h += `<dt>为什么</dt><dd>${esc(it.w || '')}</dd>`;
+  h += `<dt>知识点</dt><dd>${esc(it.k || '')}</dd>`;
+  if (kindOf(it) === 'multi') {
+    const bad = (it.blanks || []).filter(b => !S.q.multiOk || !S.q.multiOk[b.n]);
+    if (bad.length) h += `<dt>错空</dt><dd><ul style="margin:0;padding-left:18px">` +
+      bad.map(b => `<li>第 ${b.n} 空：<b>${esc(b.answer)}</b> — ${esc(b.why)}</li>`).join('') + `</ul></dd>`;
+  }
+  h += `</dl><div class="acts">`;
+  const ku = it.u && byUnit(it.u) ? it.u : (it.u === 'mix' ? null : null);
+  if (ku) h += `<button class="btn sm ghost" data-act="kunit" data-id="${ku}">看知识点</button>`;
+  if (it.tag) h += `<button class="btn sm ghost" data-act="variant" data-n="3">同类变式 ×3</button>`;
+  h += `<button class="btn sm" data-act="next">${S.q.i + 1 >= S.q.items.length ? '看结果' : '下一题'}</button>`;
+  h += `</div></div></div>`;
+  return h;
+}
+function renderResult() {
+  const q = S.q, n = q.res.length, ok = q.res.filter(Boolean).length;
+  const pct = n ? Math.round(ok / n * 100) : 0;
+  const wrongs = q.items.filter((x, i) => q.res[i] === false);
+  let h = `<div class="panel" style="text-align:center;padding:26px 18px">
+    <div class="tiny muted" style="letter-spacing:.1em">${esc(q.title)}</div>
+    <div class="scorebig" style="margin:6px 0">${ok} / ${n}</div>
+    <div class="muted small">正确率 ${pct}%${pct >= 90 ? ' · 这一组可以过了' : pct >= 70 ? ' · 错题再做一遍' : ' · 先回知识点看一眼'}</div></div>`;
+  if (wrongs.length) {
+    h += `<h2 class="sec">这一组错的题</h2><div class="rowlist">`;
+    wrongs.forEach(it => {
+      h += `<div class="row" style="cursor:default"><span class="idx">·</span><span class="mid">
+        <span class="t clamp2" style="font-family:var(--en);white-space:normal">${esc(String(it.q).split('\n')[0])}</span>
+        <span class="s">${esc(it.p || '')} · 答案 ${esc(answerText(it))}</span></span></div>`;
+    });
+    h += `</div>`;
+  }
+  h += `<div class="btnrow" style="margin-top:18px">
+    ${wrongs.length ? `<button class="btn" data-act="retry-wrong">重做错题（${wrongs.length}）</button>` : ''}
+    <button class="btn ghost" data-act="again">再来一组</button>
+    <button class="btn ghost" data-act="home">回首页</button></div>`;
+  return h;
+}
+
+function submitAnswer() {
+  const q = S.q, it = q.items[q.i]; if (!it || q.submitted) return;
+  const k = kindOf(it); let ok = false;
+  if (k === 'mcq') {
+    if (!q.pick) { toast('先选一个选项'); return; }
+    ok = judge(it, q.pick);
+  } else if (k === 'multi') {
+    const inputs = document.querySelectorAll('#passageBox input');
+    ok = true; q.multiOk = {}; q.multiIn = {};
+    inputs.forEach(inp => {
+      const n = inp.getAttribute('data-blank');
+      const b = (it.blanks || []).filter(x => String(x.n) === String(n))[0];
+      const good = b ? judge({ ans: b.answer }, inp.value) : false;
+      q.multiOk[n] = good; q.multiIn[n] = inp.value;
+      inp.classList.add(good ? 'ok' : 'bad'); inp.disabled = true;
+      if (!good) ok = false;
+    });
+  } else {
+    const inp = document.getElementById('ansInput');
+    q.input = inp ? inp.value : q.input;
+    if (!String(q.input).trim()) { toast('先写下答案'); return; }
+    ok = judge(it, q.input);
+  }
+  q.ok = ok; q.submitted = true; q.res[q.i] = ok;
+  record(it, ok); render();
+  const fb = document.querySelector('.fb'); if (fb) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function nextQ() {
+  const q = S.q;
+  if (q.i + 1 >= q.items.length) { q.i = q.items.length; render(); window.scrollTo(0, 0); return; }
+  q.i++; q.pick = null; q.input = ''; q.submitted = false; q.ok = null; q.multiOk = null;
+  render(); window.scrollTo(0, 0);
+}
+
+/* ===== 错题本 ===== */
+function renderErrors() {
+  const db = Store.get();
+  const keys = Object.keys(db.wrong).map(k => ({ k, w: db.wrong[k], it: wrongItem(k) })).filter(x => x.it)
+    .sort((a, b) => ((a.w.fixed || 0) >= 2 ? 1 : 0) - ((b.w.fixed || 0) >= 2 ? 1 : 0) || (b.w.last || 0) - (a.w.last || 0));
+  const pending = keys.filter(x => (x.w.fixed || 0) < 2);
+  let h = `<div class="unithead"><div class="no">✓</div><div><h2>错题本</h2>
+    <div class="cn">做错自动进来；连续答对 2 次记为“已攻克”，仍留着给你回看</div></div></div>`;
+  if (!keys.length) return h + `<div class="empty"><div class="big">空</div><p>还没有错题。</p>
+    <p class="small">去 <button class="btn plain small" data-act="start-unit" data-id="u2">U2 Honesty</button> 练一组，错的题会自动收进这里。</p></div>`;
+  h += `<div class="btnrow" style="margin:12px 0">
+    <button class="btn" data-act="redo-pending">重做待攻克（${pending.length}）</button>
+    <button class="btn ghost" data-act="redo-wrong">全部重做</button>
+    ${keys.length ? `<button class="btn ghost" data-act="clear-fixed">清理已攻克</button>` : ''}</div>`;
+  h += `<div class="rowlist">`;
+  keys.forEach(({ k, w, it }) => {
+    const done = (w.fixed || 0) >= 2;
+    h += `<div class="row" style="cursor:default">
+      <span class="idx" style="font-size:14px;color:${done ? 'var(--ok)' : 'var(--bad)'}">${done ? '✓' : '×'}</span>
+      <span class="mid"><span class="t clamp2" style="font-family:var(--en);white-space:normal">${esc(String(it.q).split('\n')[0])}</span>
+      <span class="s">${esc(it.p || '')} · 错 ${w.n} 次${w.fixed ? ` · 已连对 ${w.fixed}` : ''}</span></span></div>`;
+  });
+  h += `</div><div class="note" style="margin-top:14px"><b>怎么用：</b>先别看解析，重做一遍；连对 2 次这条就打 ✓。同一考点错 3 次以上，去「变式工厂」把那类题连做 10 道。</div>`;
+  return h;
+}
+
+/* ===== 变式工厂 ===== */
+function renderFab() {
+  let h = `<div class="unithead"><div class="no">∞</div><div><h2>变式工厂</h2>
+    <div class="cn">选一个考点，机器无限出题：换主语、换时间、换动词，练到不错为止</div></div></div><div class="rowlist">`;
+  CORE.ORDER.forEach(t => {
+    const g = CORE.G[t];
+    let seen = 0, okc = 0;
+    Object.keys(Store.get().log).forEach(k => { const r = Store.get().log[k]; if (r.tag === t) { seen += r.n; okc += r.ok; } });
+    h += `<button class="row" data-act="fabgen" data-id="${t}">
+      <span class="idx">${seen ? Math.round(okc / seen * 100) + '%' : '·'}</span>
+      <span class="mid"><span class="t">${esc(g.label)} <span class="small muted">${esc(byUnit(g.u) ? byUnit(g.u).no : '')}</span></span>
+      <span class="s">${esc(g.desc)}${seen ? ` · 已练 ${seen} 题` : ''}</span></span>
+      <span class="arrow">›</span></button>`;
+  });
+  h += `</div><p class="tiny muted" style="margin-top:10px">每组 10 题。做题时点“同类变式 ×3”可以顺着一个考点往下钻。</p>`;
+  return h;
+}
+
+/* ===== 知识首页 ===== */
+function renderKnow() {
+  let h = `<div class="unithead"><div class="no">书</div><div><h2>知识点</h2>
+    <div class="cn">词汇 → 短语 → 句型 → 语法 → 易错，五页走完一个单元</div></div></div>
+    <div class="rowlist" style="margin-top:12px">`;
+  UNITS.forEach(U => {
+    h += `<button class="row" data-act="unit" data-id="${U.id}"><span class="idx">${U.no}</span>
+      <span class="mid"><span class="t">${esc(U.title)}</span>
+      <span class="s">${esc(U.cn)} · ${U.words.length} 词 · ${U.phrases.length} 短语 · ${U.grammar.length} 个语法点</span></span>
+      <span class="arrow">›</span></button>`;
+  });
+  h += `</div><h2 class="sec">一页复习</h2><div class="rowlist">`;
+  h += row('⌘', '六上语法地图', '过去时 → will 将来时 → 感叹句，一张图串起来', 'map');
+  h += row('★', '考前 20 条铁律', '最高频的错法与正确写法对照', 'rules');
+  h += `</div>`;
+  return h;
+}
+function renderMap() {
+  const rows = [
+    ['时态轴', '什么时候发生，就决定了动词长什么样', [['时间', '看到这些词', '动词'], ['经常/习惯', 'every day, usually, often', '原形；he/she/it + s'], ['过去', 'yesterday, last week, … ago', 'was/were；+ed；不规则'], ['将来', 'tomorrow, next week, soon', 'will + 原形']]],
+    ['be 动词的过去式', '句子有 be 就不加 did', [['现在', '过去', '否定', '疑问'], ['I am', 'I was', "wasn't", 'Was I…?'], ['He is', 'He was', "wasn't", 'Was he…?'], ['They are', 'They were', "weren't", 'Were they…?']]],
+    ['规则动词 -ed 四条', '先规则，再不规则', [['情况', '做法', '例'], ['一般', '+ed', 'act→acted'], ['以 e 结尾', '+d', 'practise→practised'], ['辅音+y', 'y→i+ed', 'cry→cried'], ['重读闭音节', '双写+ed', 'stop→stopped']]],
+    ['高频不规则动词', '按家族记：-ew / -oke / -old / -ought', [['原形', '过去式', '原形', '过去式'], ['break', 'broke', 'go', 'went'], ['begin', 'began', 'grow', 'grew'], ['tell', 'told', 'sell', 'sold'], ['teach', 'taught', 'buy', 'bought'], ['throw', 'threw', 'blow', 'blew'], ['write', 'wrote', 'fall', 'fell']]],
+    ['否定与疑问：请 did 出来', 'did 一出现，动词一律回原形', [['句式', '公式'], ['肯定', '主语 + 过去式'], ['否定', "主语 + didn't + 原形"], ['一般疑问', 'Did + 主语 + 原形…?'], ['特殊疑问', '疑问词 + did + 主语 + 原形…?']]],
+    ['将来时 will', 'U5–U6 的核心', [['句式', '公式'], ['肯定', '主语 + will + 原形'], ['否定', "主语 + won't + 原形"], ['疑问', 'Will + 主语 + 原形…?'], ['答语', 'Yes, I will. / No, I won\'t.']]],
+    ['动词后面跟什么', '搭配决定形式，最大得分区', [['只接 doing', '只接 to do'], ['enjoy / keep / finish / practise', 'want / would like / ask sb'], ['give up / be good at / thanks for', 'begin / decide / hope / plan']]],
+    ['感叹句', '中心词是名词用 What，是形容词副词用 How', [['结构', '例子'], ['What + a/an + adj. + 名词!', 'What a clever boy!'], ['How + adj./adv. + 主 + 谓!', 'How clever the boy is!']]]
+  ];
+  let h = `<div class="unithead"><div class="no">⌘</div><div><h2>六上语法地图</h2>
+    <div class="cn">U1–U4 一般过去时为主线；U5–U6 引入 will 将来时；U7 感叹句；U8 过去与现在对比</div></div></div>`;
+  rows.forEach((r, i) => {
+    h += `<div class="panel"><h3><span class="num">${i + 1}</span>${esc(r[0])}</h3><div class="small muted" style="margin-bottom:10px">${esc(r[1])}</div>
+      <div class="tablewrap"><table><tbody>`;
+    r[2].forEach((tr, ri) => {
+      h += '<tr>' + tr.map((c, ci) => ri === 0 ? `<th>${esc(c)}</th>` : `<td class="${ci ? 'en' : ''}">${esc(c)}</td>`).join('') + '</tr>';
+    });
+    h += `</tbody></table></div></div>`;
+  });
+  return h;
+}
+function renderRules() {
+  const R = [
+    ['Did 问，did 答', "— Did you see it? — No, I didn't.", '答成 don\'t'],
+    ['didn\'t 后回原形', "He didn't break it.", 'didn\'t broke'],
+    ['be 动词不加 did', 'Was he at home?', 'Did he was…?'],
+    ['will 后跟原形', 'I will pick it up.', 'will picks / will picked'],
+    ['Will 问用 will 答', '— Will you come? — Yes, I will.', 'Yes, I do.'],
+    ['at 是介词，后接 doing', 'He is good at drawing.', 'good at draw'],
+    ['介词后接 doing', 'Thanks for helping me.', 'Thanks for help'],
+    ['keep 后接 doing', 'He kept trying.', 'kept to try'],
+    ['see sb do（全过程）', 'I saw him go out.', 'saw him to go'],
+    ['ask sb to do', 'She asked me to wait.', 'asked me wait'],
+    ['help sb (to) do', 'It helps us relax.', 'helps us relaxing'],
+    ['fun 不可数', 'It was great fun.', 'a great fun'],
+    ['rubbish 不可数', 'There is some rubbish.', 'There are some rubbishes'],
+    ['everyone 用单数', 'Everyone has a dream.', 'Everyone have'],
+    ['people 是复数', 'Many people came.', 'Many peoples'],
+    ['honesty 作主语用 is', 'Honesty is important.', 'Honesty are'],
+    ['hero 变 heroes', 'Many heroes around us.', 'heros'],
+    ['ninth 去 e', 'on the ninth day', 'nineth'],
+    ['具体某天用 on', 'on April 22nd', 'in April 22nd'],
+    ['What a + 名词 / How + 形容词', 'What a day! / How nice!', 'What nice a day'],
+    ['spend 主语是人', 'We spent two hours on it.', 'It spent us two hours'],
+    ['What be sth like?', 'What was your life like?', 'How was your life like?']
+  ];
+  let h = `<div class="unithead"><div class="no">★</div><div><h2>考前 20 条铁律</h2>
+    <div class="cn">左边是“必须这样写”，右边是“考卷上最常见的错法”</div></div></div>
+    <div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>规则</th><th class="en">正确</th><th class="en">错误</th></tr></thead><tbody>`;
+  R.forEach(r => { h += `<tr><td>${esc(r[0])}</td><td class="en">${esc(r[1])}</td><td class="en" style="color:var(--bad)">${esc(r[2])}</td></tr>`; });
+  h += `</tbody></table></div>`;
+  return h;
+}
+
+/* ===== 讲评台 ===== */
+const classRows = [];
+function renderTeach() {
+  const st = stats();
+  const byTag = {};
+  Object.keys(Store.get().log).forEach(k => {
+    const r = Store.get().log[k]; if (!r.tag) return;
+    const o = byTag[r.tag] || (byTag[r.tag] = { n: 0, ok: 0 });
+    o.n += r.n; o.ok += r.ok;
+  });
+  let h = `<div class="unithead"><div class="no">师</div><div><h2>讲评台</h2>
+    <div class="cn">先看数据，再讲错因，最后变式再练</div></div></div>`;
+  h += `<div class="today" style="margin-top:14px">
+    <div><div class="k">我的练习</div><div class="v">${st.n}<span>题</span></div></div>
+    <div><div class="k">正确率</div><div class="v">${st.rate}<span>%</span></div></div>
+    <div><div class="k">待攻克</div><div class="v">${st.pending}<span>道</span></div></div></div>`;
+
+  const keys = Object.keys(byTag).sort((a, b) => (byTag[a].ok / byTag[a].n) - (byTag[b].ok / byTag[b].n));
+  h += `<h2 class="sec">我的弱项（最弱排最前）</h2><div class="panel">`;
+  if (!keys.length) h += `<div class="small muted">还没有练习记录。做一组题后，这里按考点显示正确率。</div>`;
+  else keys.forEach(k => {
+    const o = byTag[k], pct = Math.round(o.ok / o.n * 100);
+    h += `<div class="statline"><span>${esc(tagLabel(k))}</span>
+      <span style="font-family:var(--en)">${pct}% <span class="tiny muted">(${o.n}题)</span></span>
+      <span class="bar${pct < 60 ? ' low' : ''}"><i style="width:${pct}%"></i></span></div>`;
+  });
+  h += `</div>`;
+
+  h += `<h2 class="sec">班级汇总（粘贴学生的成绩码）</h2>
+    <div class="panel">
+      <p class="small muted" style="margin-top:0">学生在「我的 → 我的成绩码」生成一串码，用微信发给你；你把码粘到下面，就能看到全班数据。不联网也能用。</p>
+      <div class="field"><textarea id="sumIn" placeholder="把学生发来的成绩码粘贴到这里（可以一次粘多行）"></textarea></div>
+      <div class="btnrow" style="margin-top:10px"><button class="btn sm" data-act="add-sum">加入班级表</button>
+      ${classRows.length ? `<button class="btn sm ghost" data-act="clear-sum">清空班级表</button>` : ''}</div>`;
+  if (classRows.length) {
+    h += `<div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>学生</th><th>班级</th><th>题数</th><th>正确率</th></tr></thead><tbody>`;
+    classRows.slice().sort((a, b) => a.rate - b.rate).forEach(r => {
+      h += `<tr><td class="en">${esc(r.name)}</td><td>${esc(r.cls || '—')}</td><td>${r.total}</td>
+        <td style="color:${r.rate < 60 ? 'var(--bad)' : 'var(--ink)'}">${r.rate}%</td></tr>`;
+    });
+    h += `</tbody></table></div>`;
+    const agg = {};
+    classRows.forEach(r => Object.keys(r.byTag || {}).forEach(t => {
+      const o = agg[t] || (agg[t] = { n: 0, ok: 0 }); o.n += r.byTag[t][0]; o.ok += r.byTag[t][1];
+    }));
+    const weak = Object.keys(agg).map(t => [t, Math.round(agg[t].ok / agg[t].n * 100), agg[t].n]).sort((a, b) => a[1] - b[1]).slice(0, 5);
+    if (weak.length) {
+      h += `<h3 style="margin:16px 0 6px;font-size:14px">全班最弱的 5 个考点</h3>`;
+      weak.forEach(w => { h += `<div class="statline"><span>${esc(tagLabel(w[0]))}</span><span style="font-family:var(--en)">${w[1]}% <span class="tiny muted">(${w[2]}题)</span></span><span class="bar${w[1] < 60 ? ' low' : ''}"><i style="width:${w[1]}%"></i></span></div>`; });
+    }
+  }
+  h += `</div>`;
+
+  h += `<h2 class="sec">讲评三步法（1 课时）</h2><div class="panel">
+    <div class="stepline"><div class="n">1</div><div><div class="t">数据说话（5 分钟）</div>
+      <div class="d">看上面最弱的两个考点。通常是“动词搭配”和“不规则动词”。</div></div></div>
+    <div class="stepline"><div class="n">2</div><div><div class="t">归因不讲题（20 分钟）</div>
+      <div class="d">每道错题只问三句：考什么？凭什么判断？我错在哪一步？让学生自己在「知识点」页找到对应表格。</div></div></div>
+    <div class="stepline"><div class="n">3</div><div><div class="t">变式再练（15 分钟）</div>
+      <div class="d">把错得最多的 3 类题，在「变式工厂」各出 10 道当堂重做——会一类，而不是会一题。</div></div></div></div>`;
+  return h;
+}
+
+/* ===== 我的 ===== */
+function renderMe() {
+  const u = S.user, st = stats(), db = Store.get();
+  let h = `<div class="unithead"><div class="no">我</div><div><h2>${esc(u.name)}</h2>
+    <div class="cn">账号 <b>${esc(u.u)}</b>${u.cls ? ' · ' + esc(u.cls) : ''} · ${u.role === 'teacher' ? '教师' : '学生'} · 注册于 ${fmtDate(db.created || Date.now())}</div></div></div>`;
+  h += `<div class="today" style="margin-top:14px">
+    <div><div class="k">累计</div><div class="v">${st.n}<span>题</span></div></div>
+    <div><div class="k">正确率</div><div class="v">${st.rate}<span>%</span></div></div>
+    <div><div class="k">错题</div><div class="v">${st.all}<span>道</span></div></div></div>`;
+
+  h += `<h2 class="sec">换设备 / 备份</h2><div class="panel">
+    <p class="small" style="margin-top:0">进度存在这台设备上。换手机或换电脑时：<b>旧设备生成同步码 → 新设备粘贴同步码</b>，进度就搬过去了。</p>
+    <div class="btnrow"><button class="btn sm" data-act="gen-sync">生成我的同步码</button>
+      <button class="btn sm ghost" data-act="gen-score">生成成绩码（发给老师）</button>
+      <button class="btn sm ghost" data-act="use-sync">粘贴同步码</button></div>
+    <div id="codeBox" style="margin-top:12px"></div>
+  </div>`;
+
+  h += `<h2 class="sec">数据</h2><div class="rowlist">
+    ${row('↓', '导出备份文件（JSON）', '换设备、存档时用', 'export')}
+    ${row('↑', '导入备份文件', '与现有记录合并，不覆盖', 'import')}
+    ${row('×', '清空我的练习记录', '只删这个账号的数据', 'wipe')}
+  </div>`;
+
+  h += `<h2 class="sec">账号</h2><div class="rowlist">
+    ${row('⇄', '切换账号', '换人登录，进度互不影响', 'logout')}
+    ${row('⚿', '修改密码', '输入原密码后设置新密码', 'chpw')}
+    ${row('ⓘ', '关于这个练习台', `题库 ${BANK.length} 题 · 15 类变式 · 离线可用`, 'about')}
+  </div>`;
+
+  if (u.role === 'teacher') {
+    h += `<h2 class="sec">教师</h2><div class="rowlist">
+      ${row('师', '打开讲评台', '班级汇总 + 最弱考点 + 讲评流程', 'teach')}
+    </div>`;
+  }
+  return h;
+}
+
+/* ===== 渲染入口 ===== */
+function render() {
+  const u = S.user;
+  if (!u) { view().innerHTML = renderAuth(); document.body.classList.add('auth'); return; }
+  document.body.classList.remove('auth');
+  let h = '';
+  if (S.view === 'home') h = renderHome();
+  else if (S.view === 'unit') h = renderUnit();
+  else if (S.view === 'know') h = renderKnow();
+  else if (S.view === 'map') h = renderMap();
+  else if (S.view === 'rules') h = renderRules();
+  else if (S.view === 'quiz') h = renderQuiz();
+  else if (S.view === 'fab') h = renderFab();
+  else if (S.view === 'errors') h = renderErrors();
+  else if (S.view === 'teach') h = renderTeach();
+  else if (S.view === 'me') h = renderMe();
+  else h = renderHome();
+  view().innerHTML = h;
+  const cur = S.view === 'unit' || S.view === 'map' || S.view === 'rules' ? 'know'
+    : (S.view === 'quiz' || S.view === 'fab') ? 'home' : S.view;
+  document.querySelectorAll('nav.tabbar button').forEach(b => {
+    b.setAttribute('aria-current', b.getAttribute('data-nav') === cur ? 'true' : 'false');
+  });
+  const chip = document.getElementById('who');
+  if (chip) chip.textContent = u.name + (u.cls ? ' · ' + u.cls : '');
+  if (S.view === 'quiz' && S.q && S.q.items[S.q.i] && kindOf(S.q.items[S.q.i]) !== 'multi' && !S.q.submitted) {
+    const inp = document.getElementById('ansInput');
+    if (inp) { inp.focus({ preventScroll: true }); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }
+}
+
+/* ===== 同步码 UI ===== */
+async function showSync() {
+  const box = document.getElementById('codeBox'); if (!box) return;
+  box.innerHTML = '<div class="small muted">正在打包…</div>';
+  const code = await packCode({ v: 2, u: S.user.u, name: S.user.name, cls: S.user.cls, db: compactDB(Store.get()) });
+  box.innerHTML = `<div class="field"><textarea id="outCode" readonly style="font-size:12px;min-height:120px">${esc(code)}</textarea></div>
+    <div class="btnrow" style="margin-top:8px"><button class="btn sm" data-act="copy-code">复制同步码</button>
+    <span class="tiny muted" style="align-self:center">共 ${code.length} 字符 · 在另一台设备「粘贴同步码」</span></div>`;
+  box.querySelector('#outCode').select();
+}
+async function showScore() {
+  const box = document.getElementById('codeBox'); if (!box) return;
+  const db = Store.get(); let total = 0, ok = 0; const byTag = {};
+  Object.keys(db.log).forEach(k => {
+    const r = db.log[k]; total += r.n; ok += r.ok;
+    if (r.tag) { const o = byTag[r.tag] || (byTag[r.tag] = [0, 0]); o[0] += r.n; o[1] += r.ok; }
+  });
+  const code = await packCode({ v: 1, t: 'sum', u: S.user.u, name: S.user.name, cls: S.user.cls, total, ok, byTag });
+  box.innerHTML = `<div class="field"><textarea id="outCode" readonly style="font-size:12px;min-height:90px">${esc(code)}</textarea></div>
+    <div class="btnrow" style="margin-top:8px"><button class="btn sm" data-act="copy-code">复制成绩码</button>
+    <span class="tiny muted" style="align-self:center">只有统计数字，没有你的答案</span></div>`;
+  box.querySelector('#outCode').select();
+}
+function openSyncInput() {
+  const box = document.getElementById('codeBox'); if (!box) return;
+  box.innerHTML = `<div class="field"><textarea id="inCode" placeholder="把另一台设备生成的同步码粘到这里"></textarea></div>
+    <div class="btnrow" style="margin-top:8px"><button class="btn sm" data-act="apply-sync">导入并合并</button></div>`;
+  box.querySelector('#inCode').focus();
+}
+
+/* ===== 事件 ===== */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-act]'); if (!t) return;
+  const act = t.getAttribute('data-act'), id = t.getAttribute('data-id');
+
+  if (act === 'auth-tab') { authTab = id; S.authErr = ''; render(); setTimeout(() => { const f = document.getElementById(authTab === 'login' ? 'au' : 'ru'); if (f) f.focus(); }, 30); }
+  else if (act === 'do-login') {
+    try {
+      const u = document.getElementById('au').value, p = document.getElementById('ap').value;
+      S.user = await ACC.login(u, p); S.authErr = ''; Store.open(S.user.u); S.view = 'home'; render();
+    } catch (err) { S.authErr = err.message; render(); }
+  }
+  else if (act === 'do-reg') {
+    try {
+      const u = document.getElementById('ru').value, n = document.getElementById('rn').value,
+        c = document.getElementById('rc').value, p = document.getElementById('rp').value,
+        p2 = document.getElementById('rp2').value, role = document.getElementById('rrole').checked ? 'teacher' : 'student';
+      if (p !== p2) throw new Error('两次密码不一样');
+      S.user = await ACC.register(u, p, n, role, c); S.authErr = ''; Store.open(S.user.u); S.view = 'home'; render();
+    } catch (err) { S.authErr = err.message; render(); }
+  }
+  else if (act === 'home') { S.view = 'home'; render(); window.scrollTo(0, 0); }
+  else if (act === 'know') { S.view = 'know'; render(); window.scrollTo(0, 0); }
+  else if (act === 'map') { S.view = 'map'; render(); window.scrollTo(0, 0); }
+  else if (act === 'rules') { S.view = 'rules'; render(); window.scrollTo(0, 0); }
+  else if (act === 'me') { S.view = 'me'; render(); window.scrollTo(0, 0); }
+  else if (act === 'fab') { S.view = 'fab'; render(); window.scrollTo(0, 0); }
+  else if (act === 'errors') { S.view = 'errors'; render(); window.scrollTo(0, 0); }
+  else if (act === 'teach') { S.view = 'teach'; render(); window.scrollTo(0, 0); }
+  else if (act === 'unit') { S.unit = id; S.tab = 'words'; S.view = 'unit'; render(); window.scrollTo(0, 0); }
+  else if (act === 'tab') { S.tab = id; render(); }
+  else if (act === 'start-unit') startQuiz(buildQueue(id, 12), unitName(id) + ' · 12 题', 'unit:' + id);
+  else if (act === 'start-unit-all') startQuiz(buildQueue(id, 0), unitName(id) + ' · 全部', 'unit-all:' + id);
+  else if (act === 'start-unit-mcq') startQuiz(shuffle(itemsOf(id).filter(x => kindOf(x) === 'mcq')), unitName(id) + ' · 只练单选', 'unit-mcq:' + id);
+  else if (act === 'start-all') startQuiz(buildQueue('all', 20), '综合卷 · 20 题', 'all');
+  else if (act === 'pick') { if (!S.q.submitted) { S.q.pick = id; render(); } }
+  else if (act === 'submit') submitAnswer();
+  else if (act === 'next') nextQ();
+  else if (act === 'again') {
+    const k = S.q.key || '';
+    if (k.indexOf('unit:') === 0) { const u = k.split(':')[1]; startQuiz(buildQueue(u, 12), S.q.title, k); }
+    else if (k.indexOf('unit-all:') === 0) { const u = k.split(':')[1]; startQuiz(buildQueue(u, 0), S.q.title, k); }
+    else if (k.indexOf('unit-mcq:') === 0) { const u = k.split(':')[1]; startQuiz(shuffle(itemsOf(u).filter(x => kindOf(x) === 'mcq')), S.q.title, k); }
+    else if (k === 'all') startQuiz(buildQueue('all', 20), S.q.title, k);
+    else if (k.indexOf('fab:') === 0) { const tag = k.split(':')[1]; startQuiz(Array.from({ length: 10 }, () => CORE.gen(tag)), S.q.title, k); }
+    else if (k.indexOf('errors') === 0) redoWrong(k === 'errors:pending');
+    else { S.view = 'home'; render(); }
+  }
+  else if (act === 'retry-wrong') {
+    const w = S.q.items.filter((x, i) => S.q.res[i] === false);
+    if (w.length) startQuiz(w, '重做错题', 'retry');
+  }
+  else if (act === 'variant') {
+    const it = S.q.items[S.q.i], n = parseInt(t.getAttribute('data-n') || '3', 10);
+    startQuiz(CORE.variants(it, n), '同类变式 · ' + tagLabel(it.tag), 'variant:' + it.tag);
+  }
+  else if (act === 'kunit') { S.unit = id; S.tab = 'grammar'; S.view = 'unit'; render(); window.scrollTo(0, 0); }
+  else if (act === 'fabgen') { S.fabTag = id; startQuiz(Array.from({ length: 10 }, () => CORE.gen(id)), '变式 · ' + CORE.G[id].label, 'fab:' + id); }
+  else if (act === 'redo-pending') redoWrong(true);
+  else if (act === 'redo-wrong') redoWrong(false);
+  else if (act === 'clear-fixed') {
+    const db = Store.get();
+    Object.keys(db.wrong).forEach(k => { if ((db.wrong[k].fixed || 0) >= 2) delete db.wrong[k]; });
+    Store.save(); render(); toast('已清理');
+  }
+  else if (act === 'go-last') {
+    const k = Store.get().last && Store.get().last.key || '';
+    if (k.indexOf('unit:') === 0) { const u = k.split(':')[1]; S.unit = u; startQuiz(buildQueue(u, 12), unitName(u) + ' · 12 题', k); }
+    else if (k.indexOf('unit-all:') === 0) { const u = k.split(':')[1]; startQuiz(buildQueue(u, 0), unitName(u) + ' · 全部', k); }
+    else if (k === 'all') startQuiz(buildQueue('all', 20), '综合卷 · 20 题', 'all');
+    else { S.view = 'home'; render(); }
+  }
+  else if (act === 'speak') speak(id);
+  else if (act === 'gen-sync') showSync();
+  else if (act === 'gen-score') showScore();
+  else if (act === 'use-sync') openSyncInput();
+  else if (act === 'copy-code') {
+    const ta = document.getElementById('outCode'); if (!ta) return;
+    ta.select();
+    try { document.execCommand('copy'); toast('已复制'); }
+    catch (err) { if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(() => toast('已复制'), () => toast('请手动长按复制')); }
+  }
+  else if (act === 'apply-sync') {
+    const ta = document.getElementById('inCode'); if (!ta) return;
+    try {
+      const obj = await unpackCode(ta.value);
+      if (obj.t === 'sum') throw new Error('这是成绩码，不是同步码');
+      if (obj.db) Store.merge(obj.db.L || obj.db.W || obj.db.D ? expandDB(obj.db) : obj.db);
+      render(); toast('已合并到当前账号');
+    } catch (err) { toast(err.message || '导入失败'); }
+  }
+  else if (act === 'add-sum') {
+    const ta = document.getElementById('sumIn'); if (!ta) return;
+    const lines = ta.value.split(/\s+/).filter(x => x.indexOf('YL6A') === 0);
+    if (!lines.length) { toast('没找到成绩码（要以 YL6A 开头）'); return; }
+    let n = 0;
+    for (const line of lines) {
+      try {
+        const o = await unpackCode(line);
+        if (o.t !== 'sum') continue;
+        classRows.push({ name: o.name || o.u, cls: o.cls, total: o.total, ok: o.ok, rate: o.total ? Math.round(o.ok / o.total * 100) : 0, byTag: o.byTag || {} });
+        n++;
+      } catch (e) { }
+    }
+    toast(n ? '已加入 ' + n + ' 名学生' : '这些码读不了'); render();
+  }
+  else if (act === 'clear-sum') { classRows.length = 0; render(); }
+  else if (act === 'export') exportJSON();
+  else if (act === 'import') importJSON();
+  else if (act === 'wipe') {
+    if (!confirm('清空这个账号的全部练习记录？建议先导出备份。')) return;
+    Store.reset(); render(); toast('已清空');
+  }
+  else if (act === 'logout') { ACC.logout(); S.user = null; S.q = null; S.view = 'home'; render(); }
+  else if (act === 'chpw') {
+    try {
+      const o = prompt('原密码'); if (o == null) return;
+      const n = prompt('新密码（至少 4 位）'); if (n == null) return;
+      if (n.length < 4) throw new Error('密码至少 4 位');
+      await ACC.changePw(S.user.u, o, n); toast('密码已修改');
+    } catch (err) { toast(err.message); }
+  }
+  else if (act === 'about') {
+    alert('译林版（三起）六年级上册 · 英语练习台\n\n题库：' + BANK.length + ' 题（单选 / 填空 / 完形 / 阅读 / 首字母）\n变式：15 类考点生成器\n来源：《亮点给力·提优课时作业本》六上 + 教材\n数据：只存在本机浏览器，不上传服务器');
+  }
+});
+
+function redoWrong(pendingOnly) {
+  const db = Store.get();
+  const list = Object.keys(db.wrong)
+    .filter(k => !pendingOnly || (db.wrong[k].fixed || 0) < 2)
+    .map(k => wrongItem(k)).filter(Boolean);
+  if (!list.length) { toast('没有错题'); return; }
+  startQuiz(shuffle(list), pendingOnly ? '错题本 · 待攻克' : '错题本 · 全部', pendingOnly ? 'errors:pending' : 'errors');
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (!S.user) {
+    if (tag === 'input') { const b = document.querySelector('[data-act="do-login"]') || document.querySelector('[data-act="do-reg"]'); if (b) b.click(); }
+    return;
+  }
+  if (S.view === 'quiz' && S.q && S.q.items[S.q.i]) {
+    if (tag === 'textarea') return;
+    e.preventDefault();
+    const k = kindOf(S.q.items[S.q.i]);
+    if (S.q.submitted) nextQ();
+    else if (k === 'mcq' && S.q.pick) submitAnswer();
+    else if (k !== 'mcq') submitAnswer();
+  }
+});
+document.addEventListener('input', e => {
+  if (!S.q) return;
+  if (e.target && e.target.id === 'ansInput') S.q.input = e.target.value;
+});
+
+/* ===== 导入导出 ===== */
+function exportJSON() {
+  const data = { app: 'yl6a', v: 2, ts: Date.now(), user: S.user, db: Store.get() };
+  const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '六上英语练习台_' + S.user.u + '_' + todayKey() + '.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('已导出');
+}
+function importJSON() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = () => {
+    const f = inp.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const obj = JSON.parse(r.result); const db = obj.db || obj;
+        if (!db.log) throw new Error('格式不对');
+        Store.merge(db); render(); toast('已合并导入');
+      } catch (e) { toast('这个文件读不了'); }
+    };
+    r.readAsText(f);
+  };
+  inp.click();
+}
+
+function speak(text) {
+  try {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'en-US'; u.rate = .85;
+    speechSynthesis.speak(u);
+  } catch (e) { }
+}
+
+/* ===== 启动 ===== */
+document.addEventListener('DOMContentLoaded', () => {
+  const cur = ACC.current();
+  if (cur) { S.user = cur; Store.open(cur.u); }
+  document.getElementById('nav').addEventListener('click', e => {
+    const b = e.target.closest('[data-nav]'); if (!b) return;
+    const n = b.getAttribute('data-nav');
+    S.view = n; render(); window.scrollTo(0, 0);
+  });
+  document.getElementById('nav').style.display = cur ? '' : 'none';
+  const obs = new MutationObserver(() => {
+    document.getElementById('nav').style.display = S.user ? '' : 'none';
+  });
+  obs.observe(document.getElementById('view'), { childList: true });
+  render();
+});
+
+</script>
+</body>
+</html>
